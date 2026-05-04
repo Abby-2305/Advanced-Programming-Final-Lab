@@ -3,7 +3,11 @@
 #include <iterator>
 #include <cstring>
 #include <cctype>
-#include <vector>
+#include <unordered_set>
+#include <sstream>
+#include <iomanip>
+#include <algorithm>
+
 #include "WordSearch.h"
 
 WordSearch::WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile) :
@@ -143,6 +147,9 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 	uint32_t count = 0;
 	_dictionary.reset(new std::unique_ptr<char[]>[cap]);
 
+	// also allocate canonical word string array
+	_dictWords.reset(new std::string[cap]);
+
 	std::string line;
 	while (std::getline(in, line)) {
 		// trim CR if present (handles Windows line endings when file opened in text mode)
@@ -150,22 +157,35 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 		const size_t len = line.size();
 		if (len == 0) continue;
 
+		// normalize dictionary word to lowercase for internal matching consistency
+		std::string clean = line;
+		std::transform(clean.begin(), clean.end(), clean.begin(),
+			[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+
 		// grow array only when necessary (doubling)
 		if (count == cap) {
 			const uint32_t newCap = cap * 2;
 			auto tmp = std::unique_ptr<std::unique_ptr<char[]>[]>(new std::unique_ptr<char[]>[newCap]);
 			for (uint32_t k = 0; k < count; ++k) tmp[k] = std::move(_dictionary[k]);
 			_dictionary = std::move(tmp);
+
+			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
+			for (uint32_t k = 0; k < count; ++k) tmpWords[k] = std::move(_dictWords[k]);
+			_dictWords = std::move(tmpWords);
+
 			cap = newCap;
 		}
 
 		// allocate exact-sized buffer for the word + null terminator
 		auto buf = std::unique_ptr<char[]>(new char[len + 1]);
-		std::memcpy(buf.get(), line.data(), len);
+		std::memcpy(buf.get(), clean.data(), len);
 		buf[len] = '\0';
 
 		// move into dictionary array
 		_dictionary[count] = std::move(buf);
+
+		// record canonical word
+		_dictWords[count] = std::move(clean);
 
 		// update stats incrementally to avoid a second pass
 		byteSize += static_cast<uint32_t>(len + 1); // include null terminator
@@ -197,6 +217,11 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 	// ensure root exists
 	_trieRoot.reset(new TrieNode());
 
+	// prepare storage for canonical words (growable by doubling)
+	uint32_t cap = 64;
+	_dictWords.reset(new std::string[cap]);
+	uint32_t countWords = 0;
+
 	uint32_t wordCount = 0;
 	uint64_t nodeCount = 1; // root exists
 	std::string line;
@@ -209,6 +234,8 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 
 		TrieNode* cur = _trieRoot.get();
 		uint32_t letters = 0;
+		std::string cleanWord;
+		cleanWord.reserve(line.size());
 
 		for (size_t i = 0; i < line.size(); ++i) {
 			unsigned char ch = static_cast<unsigned char>(line[i]);
@@ -217,6 +244,7 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 			const int idx = lower - 'a';
 			if (idx < 0 || idx >= 26) continue;
 
+			cleanWord.push_back(static_cast<char>(lower));
 			++letters;
 			if (!cur->children[idx]) {
 				cur->children[idx].reset(new TrieNode());
@@ -233,6 +261,16 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 			++wordCount;
 		}
 
+		// record canonical word (grow array if necessary)
+		if (countWords == cap) {
+			const uint32_t newCap = cap * 2;
+			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
+			for (uint32_t k = 0; k < countWords; ++k) tmpWords[k] = std::move(_dictWords[k]);
+			_dictWords = std::move(tmpWords);
+			cap = newCap;
+		}
+		_dictWords[countWords++] = std::move(cleanWord);
+
 		// update max word length (letters only)
 		if (letters > _maxWordLength) _maxWordLength = letters;
 	}
@@ -240,6 +278,13 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 	in.close();
 
 	_dictionarySize = wordCount;
+
+	// shrink _dictWords if necessary to dictionarySize
+	if (countWords != 0 && countWords != cap) {
+		auto trimmed = std::unique_ptr<std::string[]>(new std::string[countWords]);
+		for (uint32_t k = 0; k < countWords; ++k) trimmed[k] = std::move(_dictWords[k]);
+		_dictWords = std::move(trimmed);
+	}
 
 	// approximate memory usage: nodes + unique_ptr member for root
 	const uint64_t nodeBytes = nodeCount * sizeof(TrieNode);
@@ -257,8 +302,248 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	std::cout << "Solving puzzle..." << std::endl;
 	const auto start = std::chrono::high_resolution_clock::now();
 
-	// Add code here
+	// reset counters & result storage
+	_gridCellsVisited = 0;
+	_dictionaryEntriesVisited = 0;
+	_matchCount = 0;
+	_unmatchedCount = 0;
+	_matchedFlags.reset(); // will allocate below as needed
+	_matchedWords.reset();
+	_matchX.reset();
+	_matchY.reset();
+	_unmatchedWords.reset();
 
+	if (_puzzleSize == 0) {
+		duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
+		return;
+	}
+
+	// directions: (dr, dc)
+	const int dirs[8][2] = {
+		{-1, 0}, {1, 0}, {0, -1}, {0, 1},
+		{-1, -1}, {-1, 1}, {1, -1}, {1, 1}
+	};
+
+	// prepare matched flags sized to dictionary entries (if available)
+	if (_dictionary && _dictionarySize > 0) {
+		_matchedFlags.reset(new char[_dictionarySize]);
+		for (uint32_t i = 0; i < _dictionarySize; ++i) _matchedFlags[i] = 0;
+		_matchedWords.reset(new std::string[_dictionarySize]);
+		_matchX.reset(new uint32_t[_dictionarySize]);
+		_matchY.reset(new uint32_t[_dictionarySize]);
+		_dictionaryEntriesVisited = _dictionarySize;
+	} else if (_dictWords && _dictionarySize > 0) {
+		// advanced dictionary stored canonical words in _dictWords
+		_matchedFlags.reset(new char[_dictionarySize]);
+		for (uint32_t i = 0; i < _dictionarySize; ++i) _matchedFlags[i] = 0;
+		_matchedWords.reset(new std::string[_dictionarySize]);
+		_matchX.reset(new uint32_t[_dictionarySize]);
+		_matchY.reset(new uint32_t[_dictionarySize]);
+		_dictionaryEntriesVisited = _dictionarySize;
+	}
+
+	// Helper: normalize a character to lowercase safely
+	auto norm = [](char ch) -> char { return static_cast<char>(std::tolower(static_cast<unsigned char>(ch))); };
+
+	// Helper: advance for Node* in a given direction
+	auto advanceNode = [&](Node* cur, int dir) -> Node* {
+		if (!cur) return nullptr;
+		switch (dir) {
+		case 0: return cur->up;
+		case 1: return cur->down;
+		case 2: return cur->left;
+		case 3: return cur->right;
+		case 4: return cur->upLeft;
+		case 5: return cur->upRight;
+		case 6: return cur->downLeft;
+		case 7: return cur->downRight;
+		default: return nullptr;
+		}
+	};
+
+	// If simple dictionary present: iterate dictionary entries and search for each.
+	if (_dictionary && _dictionarySize > 0 && _grid) {
+		for (uint32_t w = 0; w < _dictionarySize; ++w) {
+			const char* wd = _dictionary[w].get();
+			if (!wd || wd[0] == '\0') continue;
+			const std::string word(wd);
+			const size_t len = word.size();
+			if (len == 0) continue;
+
+			bool wordFound = false;
+
+			for (uint32_t r = 0; r < _puzzleSize && !wordFound; ++r) {
+				for (uint32_t c = 0; c < _puzzleSize && !wordFound; ++c) {
+					for (int d = 0; d < 8 && !wordFound; ++d) {
+						int rr = static_cast<int>(r);
+						int cc = static_cast<int>(c);
+						size_t k = 0;
+						for (; k < len; ++k) {
+							if (rr < 0 || rr >= static_cast<int>(_puzzleSize) || cc < 0 || cc >= static_cast<int>(_puzzleSize)) break;
+							++_gridCellsVisited;
+							const char gridCh = norm(_grid[rr * _puzzleSize + cc]);
+							const char targetCh = norm(word[k]);
+							if (gridCh != targetCh) break;
+							rr += dirs[d][0];
+							cc += dirs[d][1];
+						}
+						if (k == len) {
+							if (!_matchedFlags[w]) {
+								_matchedFlags[w] = 1;
+								_matchedWords[_matchCount] = _dictWords ? _dictWords[w] : word;
+								_matchX[_matchCount] = c;
+								_matchY[_matchCount] = r;
+								++_matchCount;
+							}
+							wordFound = true;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// If simple dictionary + node grid
+	if (_dictionary && _dictionarySize > 0 && _nodeGrid) {
+		for (uint32_t w = 0; w < _dictionarySize; ++w) {
+			const char* wd = _dictionary[w].get();
+			if (!wd || wd[0] == '\0') continue;
+			const std::string word(wd);
+			const size_t len = word.size();
+			if (len == 0) continue;
+
+			bool wordFound = false;
+
+			for (uint32_t r = 0; r < _puzzleSize && !wordFound; ++r) {
+				for (uint32_t c = 0; c < _puzzleSize && !wordFound; ++c) {
+					Node* start = &_nodeGrid[r * _puzzleSize + c];
+					for (int d = 0; d < 8 && !wordFound; ++d) {
+						Node* cur = start;
+						size_t k = 0;
+						for (; k < len && cur; ++k) {
+							++_gridCellsVisited;
+							if (norm(cur->ch) != norm(word[k])) break;
+							cur = advanceNode(cur, d);
+						}
+						if (k == len) {
+							if (!_matchedFlags[w]) {
+								_matchedFlags[w] = 1;
+								_matchedWords[_matchCount] = _dictWords ? _dictWords[w] : word;
+								_matchX[_matchCount] = c;
+								_matchY[_matchCount] = r;
+								++_matchCount;
+							}
+							wordFound = true;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// If trie present + simple grid
+	if (_trieRoot && _grid) {
+		for (uint32_t r = 0; r < _puzzleSize; ++r) {
+			for (uint32_t c = 0; c < _puzzleSize; ++c) {
+				for (int d = 0; d < 8; ++d) {
+					int rr = static_cast<int>(r);
+					int cc = static_cast<int>(c);
+					TrieNode* cur = _trieRoot.get();
+					std::string accum;
+					for (uint32_t step = 0; step < _maxWordLength; ++step) {
+						if (rr < 0 || rr >= static_cast<int>(_puzzleSize) || cc < 0 || cc >= static_cast<int>(_puzzleSize)) break;
+						++_gridCellsVisited;
+						char ch = norm(_grid[rr * _puzzleSize + cc]);
+						if (ch < 'a' || ch > 'z') break;
+						int idx = ch - 'a';
+						if (!cur->children[idx]) break;
+						cur = cur->children[idx].get();
+						accum.push_back(ch);
+						if (cur->isWord) {
+							// find index in _dictWords to mark matchedFlags (linear search, since no vectors allowed)
+							if (_dictWords) {
+								for (uint32_t i = 0; i < _dictionarySize; ++i) {
+									if (!_matchedFlags[i] && _dictWords[i] == accum) {
+										_matchedFlags[i] = 1;
+										_matchedWords[_matchCount] = accum;
+										_matchX[_matchCount] = c;
+										_matchY[_matchCount] = r;
+										++_matchCount;
+										break;
+									}
+								}
+							} else {
+								// if no canonical list, store the found word without marking unmatched bookkeeping
+								_matchedWords[_matchCount] = accum;
+								_matchX[_matchCount] = c;
+								_matchY[_matchCount] = r;
+								++_matchCount;
+							}
+						}
+						rr += dirs[d][0];
+						cc += dirs[d][1];
+					}
+				}
+			}
+		}
+		_dictionaryEntriesVisited = _dictionarySize;
+	}
+
+	// If trie present + node grid
+	if (_trieRoot && _nodeGrid) {
+		for (uint32_t r = 0; r < _puzzleSize; ++r) {
+			for (uint32_t c = 0; c < _puzzleSize; ++c) {
+				Node* start = &_nodeGrid[r * _puzzleSize + c];
+				for (int d = 0; d < 8; ++d) {
+					Node* curNode = start;
+					TrieNode* curTrie = _trieRoot.get();
+					std::string accum;
+					for (uint32_t step = 0; step < _maxWordLength && curNode; ++step) {
+						++_gridCellsVisited;
+						char ch = norm(curNode->ch);
+						if (ch < 'a' || ch > 'z') break;
+						int idx = ch - 'a';
+						if (!curTrie->children[idx]) break;
+						curTrie = curTrie->children[idx].get();
+						accum.push_back(ch);
+						if (curTrie->isWord) {
+							if (_dictWords) {
+								for (uint32_t i = 0; i < _dictionarySize; ++i) {
+									if (!_matchedFlags[i] && _dictWords[i] == accum) {
+										_matchedFlags[i] = 1;
+										_matchedWords[_matchCount] = accum;
+										_matchX[_matchCount] = c;
+										_matchY[_matchCount] = r;
+										++_matchCount;
+										break;
+									}
+								}
+							} else {
+								_matchedWords[_matchCount] = accum;
+								_matchX[_matchCount] = c;
+								_matchY[_matchCount] = r;
+								++_matchCount;
+							}
+						}
+						curNode = advanceNode(curNode, d);
+					}
+				}
+			}
+		}
+		_dictionaryEntriesVisited = _dictionarySize;
+	}
+
+	// build unmatchedWords array from matchedFlags and _dictWords if available
+	if (_dictWords && _dictionarySize > 0) {
+		_unmatchedWords.reset(new std::string[_dictionarySize]);
+		for (uint32_t i = 0; i < _dictionarySize; ++i) {
+			if (!_matchedFlags[i]) {
+				_unmatchedWords[_unmatchedCount++] = _dictWords[i];
+			}
+		}
+	}
+
+	// done
 	duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
 }
 
@@ -266,5 +551,51 @@ void WordSearch::outputResults(const std::string& outputFile, const PerformanceR
 {
 	std::cout << "Outputting results...\n" << std::endl;
 
-	// Add code here
+	std::ofstream out(outputFile);
+	if (!out) {
+		std::cerr << "Failed to open output file: " << outputFile << std::endl;
+		return;
+	}
+
+	// Number of words matched: n
+	out << "Number of words matched: " << _matchCount << "\n\n";
+
+	// Words matched in grid:
+	out << "Words matched in grid:\n";
+	for (uint32_t i = 0; i < _matchCount; ++i) {
+		std::string w = _matchedWords[i];
+		std::transform(w.begin(), w.end(), w.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+		out << _matchX[i] << " " << _matchY[i] << " " << w << "\n";
+	}
+	out << "\n";
+
+	// Words unmatched in grid:
+	out << "Words unmatched in grid:\n";
+	for (uint32_t i = 0; i < _unmatchedCount; ++i) {
+		std::string w = _unmatchedWords[i];
+		std::transform(w.begin(), w.end(), w.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+		out << w << "\n";
+	}
+	out << "\n";
+
+	// Number of grid cells visited: n
+	out << "Number of grid cells visited: " << _gridCellsVisited << "\n\n";
+
+	// Number of dictionary entries visited: n
+	out << "Number of dictionary entries visited: " << _dictionaryEntriesVisited << "\n\n";
+
+	// Times in seconds (floating point)
+	auto toSeconds = [](const std::chrono::microseconds& u) -> double {
+		return static_cast<double>(u.count()) / 1e6;
+	};
+
+	out << "Time to populate grid: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreatePuzzle) << "\n\n";
+	out << "Time to populate dictionary: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreateDictionary) << "\n\n";
+	out << "Time to solve puzzle: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToSolve) << "\n\n";
+
+	// Size of structures (bytes). Main stores returned sizes in PerformanceResult
+	out << "Size of the grid data structure: " << data.puzzleSize << "\n\n";
+	out << "Size of the dictionary data structure: " << data.dictionarySize << "\n";
+
+	out.close();
 }

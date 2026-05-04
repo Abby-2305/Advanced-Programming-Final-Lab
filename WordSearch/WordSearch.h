@@ -46,10 +46,11 @@ class WordSearch
 	// switched to a single contiguous buffer for the grid for better locality
 	// and lower allocation overhead
 	std::unique_ptr<char[]> _grid;
-	uint32_t _puzzleSize = 0;
 
 	// advanced puzzle representation (linked nodes)
 	std::unique_ptr<Node[]> _nodeGrid;
+
+	uint32_t _puzzleSize = 0;
 
 	// Dictionary kept as before (simple form)
 	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
@@ -58,6 +59,19 @@ class WordSearch
 
 	// advanced dictionary: root of the trie
 	std::unique_ptr<TrieNode> _trieRoot;
+
+	// result storage (no std::vector)
+	std::unique_ptr<std::string[]> _dictWords;     // canonical dictionary words (one per dictionary entry)
+	std::unique_ptr<char[]> _matchedFlags;         // 0/1 flags per dictionary entry
+	std::unique_ptr<std::string[]> _matchedWords;  // matched words (store copy)
+	std::unique_ptr<uint32_t[]> _matchX;          // starting column per match
+	std::unique_ptr<uint32_t[]> _matchY;          // starting row per match
+	uint32_t _matchCount = 0;
+	std::unique_ptr<std::string[]> _unmatchedWords;
+	uint32_t _unmatchedCount = 0;
+
+	uint64_t _gridCellsVisited = 0;
+	uint64_t _dictionaryEntriesVisited = 0;
 
 public:
 	WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile);

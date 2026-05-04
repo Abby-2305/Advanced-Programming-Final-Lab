@@ -1,0 +1,26 @@
+Number of words matched: 6
+
+Words matched in grid:
+4 0 COURAGE
+0 8 DELIVERY
+5 7 DEVICE
+6 0 ECONOMICS
+8 5 THEORY
+0 0 VARIATION
+
+Words unmatched in grid:
+EMPLOYEE
+
+Number of grid cells visited: 2405
+
+Number of dictionary entries visited: 7
+
+Time to populate grid: 0.000353
+
+Time to populate dictionary: 0.000393
+
+Time to solve puzzle: 0.000056
+
+Size of the grid data structure: 5840
+
+Size of the dictionary data structure: 572

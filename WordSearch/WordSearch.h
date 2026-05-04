@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <string>
+#include <memory>
 
 struct PerformanceResult
 {
@@ -16,6 +17,16 @@ class WordSearch
 {
 	const std::string _puzzleFile;
 	const std::string _dictionaryFile;
+
+	// switched to a single contiguous buffer for the grid for better locality
+	// and lower allocation overhead
+	std::unique_ptr<char[]> _grid;
+	uint32_t _puzzleSize = 0;
+
+	// Dictionary kept as before
+	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
+	uint32_t _dictionarySize = 0;
+	uint32_t _maxWordLength = 0;
 
 public:
 	WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile);

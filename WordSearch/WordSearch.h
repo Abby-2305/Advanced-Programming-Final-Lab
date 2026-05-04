@@ -4,6 +4,7 @@
 #include <string>
 #include <memory>
 #include <cstdint>
+#include <vector>
 
 // Performance measurement container
 struct PerformanceResult
@@ -42,6 +43,22 @@ struct TrieNode
 	std::unique_ptr<TrieNode> children[26];
 };
 
+// Compact, contiguous trie node — uses integer child indices instead of pointers.
+// This reduces per-node allocation overhead and pointer space, improving both memory and traversal speed.
+struct CompactTrieNode
+{
+	int32_t children[26];
+	bool isWord = false;
+	int32_t wordIndex = -1;
+
+	CompactTrieNode()
+	{
+		isWord = false;
+		wordIndex = -1;
+		for (int i = 0; i < 26; ++i) children[i] = -1;
+	}
+};
+
 class WordSearch final
 {
 	// file names
@@ -56,6 +73,9 @@ class WordSearch final
 	// Dictionary data structures
 	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
 	std::unique_ptr<TrieNode> _trieRoot;
+
+	// compact contiguous trie (new, memory & time efficient)
+	std::vector<CompactTrieNode> _compactTrie;
 
 	uint32_t _dictionarySize = 0;
 	uint32_t _maxWordLength = 0;
@@ -86,6 +106,10 @@ public:
 	uint32_t createAdvancedPuzzle(std::chrono::microseconds& duration);
 	uint32_t createSimpleDictionary(std::chrono::microseconds& duration);
 	uint32_t createAdvancedDictionary(std::chrono::microseconds& duration);
+
+	// New compact trie dictionary: contiguous nodes in a single vector to reduce allocation overhead
+	// and speed up traversal (smaller working set, cache friendly).
+	uint32_t createCompactDictionary(std::chrono::microseconds& duration);
 
 	void solvePuzzle(std::chrono::microseconds& duration);
 

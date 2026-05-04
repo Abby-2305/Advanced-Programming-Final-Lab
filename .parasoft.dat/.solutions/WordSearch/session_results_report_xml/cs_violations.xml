@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mergePnt id="csViolations">
+  <StdViols>
+    <DupViol msg="Duplicated string: '&quot;\n\n&quot;'" ln="539" NvType="1" sev="3" auth="897888" rule="CDD-DUPS" tool="c++test" cat="CDD" lang="cpp" locType="sr" config="1" hash="1952376578" NvActs="3" locStartln="539" locStartPos="54" locEndLn="539" locEndPos="60" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp">
+      <ElDescList>
+        <ElDesc srcRngStartln="539" srcRngStartPos="54" srcRngEndLn="539" srcRngEndPos="60" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="539" ElType="" desc="[Line 539] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="560" srcRngStartPos="65" srcRngEndLn="560" srcRngEndPos="71" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="560" ElType="" desc="[Line 560] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="563" srcRngStartPos="81" srcRngEndLn="563" srcRngEndPos="87" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="563" ElType="" desc="[Line 563] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="570" srcRngStartPos="113" srcRngEndLn="570" srcRngEndPos="119" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="570" ElType="" desc="[Line 570] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="571" srcRngStartPos="123" srcRngEndLn="571" srcRngEndPos="129" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="571" ElType="" desc="[Line 571] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="572" srcRngStartPos="105" srcRngEndLn="572" srcRngEndPos="111" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="572" ElType="" desc="[Line 572] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="575" srcRngStartPos="66" srcRngEndLn="575" srcRngEndPos="72" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="575" ElType="" desc="[Line 575] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+        <ElDesc srcRngStartln="576" srcRngStartPos="76" srcRngEndLn="576" srcRngEndPos="82" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="1952376578" ln="576" ElType="" desc="[Line 576] Duplicated string in file 'WordSearch.cpp'" sourceRngHash="1061723932"/>
+      </ElDescList>
+    </DupViol>
+  </StdViols>
+</mergePnt>

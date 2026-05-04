@@ -18,43 +18,33 @@ WordSearch::WordSearch(const std::string& puzzleFile, const std::string& diction
 uint32_t WordSearch::createSimplePuzzle(std::chrono::microseconds& duration)
 {
 	std::cout << "Creating simple puzzle..." << std::endl;
-	uint32_t byteSize = 0;
+	uint32_t byteSize;
 	const auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream in(_puzzleFile, std::ios::binary);
 
 	char sizeChar;
-	in.get(sizeChar); // FIX: Read the first character from the file
+	in.get(sizeChar); 
 
 	_puzzleSize = static_cast<uint32_t>(sizeChar - '0');
 	const uint32_t total = _puzzleSize * _puzzleSize;
 
-	// single contiguous allocation for the grid -> better locality & fewer allocations
 	_grid.reset(new char[static_cast<size_t>(total)]);
 
-	// Read remainder of file into a buffer and copy non-whitespace chars into grid.
-	// This avoids per-character formatted extraction overhead.
 	std::string data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
 	in.close();
 
 	uint32_t filled = 0;
 	for (size_t i = 0; i < data.size() && filled < total; ++i) {
-		unsigned char ch = static_cast<unsigned char>(data[i]);
+		unsigned const char ch = static_cast<unsigned char>(data[i]);
 		if (!std::isspace(ch)) {
 			_grid[filled++] = static_cast<char>(ch);
 		}
 	}
 
-	// bytes used by the character grid itself (heap allocation)
-	const uint64_t totalBytes = static_cast<uint64_t>(total) * sizeof(char);
-
-	// include the in-object storage for the smart pointer (size of the unique_ptr member)
+	const uint64_t totalBytes = static_cast<uint64_t>(total) * sizeof(char); 	// bytes used by the character grid 
 	const uint64_t uniquePtrBytes = sizeof(_grid);
-
-	// Note: allocator/heap metadata overhead is platform and implementation specific and not included.
 	const uint64_t totalUsedBytes = totalBytes + uniquePtrBytes;
-
-	// keep return type consistent with existing signature (may truncate on very large puzzles)
 	byteSize = static_cast<uint32_t>(totalUsedBytes);
 
 	duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
@@ -64,25 +54,24 @@ uint32_t WordSearch::createSimplePuzzle(std::chrono::microseconds& duration)
 uint32_t WordSearch::createAdvancedPuzzle(std::chrono::microseconds& duration)
 {
 	std::cout << "Creating advanced puzzle..." << std::endl;
-	uint32_t byteSize = 0;
+	uint32_t byteSize;
 	const auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream in(_puzzleFile, std::ios::binary);
 
 	char sizeChar;
-	in.get(sizeChar); // FIX: Read the first character from the file
+	in.get(sizeChar);
 
 	_puzzleSize = static_cast<uint32_t>(sizeChar - '0');
 	const uint32_t total = _puzzleSize * _puzzleSize;
 
-	// allocate contiguous array of Nodes (keeps Node locality while providing links)
 	_nodeGrid.reset(new Node[static_cast<size_t>(total)]);
 
-	// Fill node characters directly from the stream to avoid an intermediate buffer.
 	uint32_t filled = 0;
-	std::istreambuf_iterator<char> it(in), end;
-	for (; it != end && filled < total; ++it) {
-		unsigned char ch = static_cast<unsigned char>(*it);
+	std::istreambuf_iterator<char> it(in);
+	const std::istreambuf_iterator<char> end;
+	for (; it  != end && filled < total; ++it) {
+		unsigned const char ch = static_cast<unsigned char>(*it);
 		if (!std::isspace(ch)) {
 			_nodeGrid[filled++].ch = static_cast<char>(ch);
 		}
@@ -93,7 +82,7 @@ uint32_t WordSearch::createAdvancedPuzzle(std::chrono::microseconds& duration)
 	for (uint32_t r = 0; r < _puzzleSize; ++r) {
 		for (uint32_t c = 0; c < _puzzleSize; ++c) {
 			const uint32_t idx = r * _puzzleSize + c;
-			Node* cur = &_nodeGrid[idx];
+			Node* const cur = &_nodeGrid[idx];
 
 			const bool hasUp = r > 0;
 			const bool hasDown = r + 1 < _puzzleSize;
@@ -112,11 +101,10 @@ uint32_t WordSearch::createAdvancedPuzzle(std::chrono::microseconds& duration)
 		}
 	}
 
-	// Calculate approximate memory usage for the advanced structure:
+	// Calculate byte size for data structure
 	const uint64_t nodeBytes = static_cast<uint64_t>(total) * sizeof(Node);
 	const uint64_t uniquePtrBytes = sizeof(_nodeGrid);
 	const uint64_t totalUsedBytes = nodeBytes + uniquePtrBytes;
-
 	byteSize = static_cast<uint32_t>(totalUsedBytes);
 
 	duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
@@ -131,14 +119,12 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 
 	std::ifstream in(_dictionaryFile);
 
-	// Estimate a good initial capacity from file size to reduce reallocations.
 	const uint32_t initialCap = 64;
 	uint32_t cap = initialCap;
 	if (in.seekg(0, std::ios::end)) {
-		std::streamoff fsize = in.tellg();
+		const std::streamoff fsize = in.tellg();
 		if (fsize > 0) {
-			// assume average word length ~8 (including newline); tune as needed
-			uint32_t est = static_cast<uint32_t>(fsize / 8) + 1;
+			const uint32_t est = static_cast<uint32_t>(fsize / 8) + 1;
 			if (est > cap) cap = est;
 		}
 		in.seekg(0, std::ios::beg);
@@ -147,22 +133,19 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 	uint32_t count = 0;
 	_dictionary.reset(new std::unique_ptr<char[]>[cap]);
 
-	// also allocate canonical word string array
 	_dictWords.reset(new std::string[cap]);
 
 	std::string line;
 	while (std::getline(in, line)) {
-		// trim CR if present (handles Windows line endings when file opened in text mode)
 		if (!line.empty() && line.back() == '\r') line.pop_back();
 		const size_t len = line.size();
 		if (len == 0) continue;
 
-		// normalize dictionary word to lowercase for internal matching consistency
 		std::string clean = line;
 		std::transform(clean.begin(), clean.end(), clean.begin(),
 			[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 
-		// grow array only when necessary (doubling)
+		// grow array only when necessary
 		if (count == cap) {
 			const uint32_t newCap = cap * 2;
 			auto tmp = std::unique_ptr<std::unique_ptr<char[]>[]>(new std::unique_ptr<char[]>[newCap]);
@@ -176,15 +159,11 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 			cap = newCap;
 		}
 
-		// allocate exact-sized buffer for the word + null terminator
 		auto buf = std::unique_ptr<char[]>(new char[len + 1]);
 		std::memcpy(buf.get(), clean.data(), len);
 		buf[len] = '\0';
 
-		// move into dictionary array
 		_dictionary[count] = std::move(buf);
-
-		// record canonical word
 		_dictWords[count] = std::move(clean);
 
 		// update stats incrementally to avoid a second pass
@@ -209,7 +188,7 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duration)
 {
 	std::cout << "Creating advanced dictionary..." << std::endl;
-	uint32_t byteSize = 0;
+	uint32_t byteSize;
 	const auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream in(_dictionaryFile);
@@ -217,7 +196,7 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 	// ensure root exists
 	_trieRoot.reset(new TrieNode());
 
-	// prepare storage for canonical words (growable by doubling)
+
 	uint32_t cap = 64;
 	_dictWords.reset(new std::string[cap]);
 	uint32_t countWords = 0;
@@ -226,7 +205,6 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 	uint64_t nodeCount = 1; // root exists
 	std::string line;
 	while (std::getline(in, line)) {
-		// trim CR if present
 		if (!line.empty() && line.back() == '\r') line.pop_back();
 
 		// treat empty lines as skip
@@ -238,8 +216,8 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 		cleanWord.reserve(line.size());
 
 		for (size_t i = 0; i < line.size(); ++i) {
-			unsigned char ch = static_cast<unsigned char>(line[i]);
-			if (!std::isalpha(ch)) continue; // ignore non-letter characters
+			unsigned const char ch = static_cast<unsigned char>(line[i]);
+			if (!std::isalpha(ch)) continue; 
 			const unsigned char lower = static_cast<unsigned char>(std::tolower(ch));
 			const int idx = lower - 'a';
 			if (idx < 0 || idx >= 26) continue;
@@ -253,9 +231,8 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 			cur = cur->children[idx].get();
 		}
 
-		if (letters == 0) continue; // no valid letters in the line
+		if (letters == 0) continue; 
 
-		// mark word termination if not already marked
 		if (!cur->isWord) {
 			cur->isWord = true;
 			++wordCount;
@@ -286,7 +263,7 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 		_dictWords = std::move(trimmed);
 	}
 
-	// approximate memory usage: nodes + unique_ptr member for root
+	// calculate byte size for trie
 	const uint64_t nodeBytes = nodeCount * sizeof(TrieNode);
 	const uint64_t uniquePtrBytes = sizeof(_trieRoot);
 	const uint64_t totalUsedBytes = nodeBytes + uniquePtrBytes;
@@ -307,7 +284,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	_dictionaryEntriesVisited = 0;
 	_matchCount = 0;
 	_unmatchedCount = 0;
-	_matchedFlags.reset(); // will allocate below as needed
+	_matchedFlags.reset();
 	_matchedWords.reset();
 	_matchX.reset();
 	_matchY.reset();
@@ -318,7 +295,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 		return;
 	}
 
-	// directions: (dr, dc)
+	// directions
 	const int dirs[8][2] = {
 		{-1, 0}, {1, 0}, {0, -1}, {0, 1},
 		{-1, -1}, {-1, 1}, {1, -1}, {1, 1}
@@ -364,7 +341,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	// If simple dictionary present: iterate dictionary entries and search for each.
 	if (_dictionary && _dictionarySize > 0 && _grid) {
 		for (uint32_t w = 0; w < _dictionarySize; ++w) {
-			const char* wd = _dictionary[w].get();
+			const char* const wd = _dictionary[w].get();
 			if (!wd || wd[0] == '\0') continue;
 			const std::string word(wd);
 			const size_t len = word.size();
@@ -406,7 +383,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	// If simple dictionary + node grid
 	if (_dictionary && _dictionarySize > 0 && _nodeGrid) {
 		for (uint32_t w = 0; w < _dictionarySize; ++w) {
-			const char* wd = _dictionary[w].get();
+			const char* const wd = _dictionary[w].get();
 			if (!wd || wd[0] == '\0') continue;
 			const std::string word(wd);
 			const size_t len = word.size();
@@ -416,7 +393,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 
 			for (uint32_t r = 0; r < _puzzleSize && !wordFound; ++r) {
 				for (uint32_t c = 0; c < _puzzleSize && !wordFound; ++c) {
-					Node* start = &_nodeGrid[r * _puzzleSize + c];
+					Node* const start = &_nodeGrid[r * _puzzleSize + c];
 					for (int d = 0; d < 8 && !wordFound; ++d) {
 						Node* cur = start;
 						size_t k = 0;
@@ -453,9 +430,9 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 					for (uint32_t step = 0; step < _maxWordLength; ++step) {
 						if (rr < 0 || rr >= static_cast<int>(_puzzleSize) || cc < 0 || cc >= static_cast<int>(_puzzleSize)) break;
 						++_gridCellsVisited;
-						char ch = norm(_grid[rr * _puzzleSize + cc]);
+						char const ch = norm(_grid[rr * _puzzleSize + cc]);
 						if (ch < 'a' || ch > 'z') break;
-						int idx = ch - 'a';
+						int const idx = ch - 'a';
 						if (!cur->children[idx]) break;
 						cur = cur->children[idx].get();
 						accum.push_back(ch);
@@ -493,32 +470,33 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	if (_trieRoot && _nodeGrid) {
 		for (uint32_t r = 0; r < _puzzleSize; ++r) {
 			for (uint32_t c = 0; c < _puzzleSize; ++c) {
-				Node* start = &_nodeGrid[r * _puzzleSize + c];
+				Node* const start = &_nodeGrid[r * _puzzleSize + c];
 				for (int d = 0; d < 8; ++d) {
 					Node* curNode = start;
 					TrieNode* curTrie = _trieRoot.get();
 					std::string accum;
 					for (uint32_t step = 0; step < _maxWordLength && curNode; ++step) {
 						++_gridCellsVisited;
-						char ch = norm(curNode->ch);
+						char const ch = norm(curNode->ch);
 						if (ch < 'a' || ch > 'z') break;
-						int idx = ch - 'a';
+						int const idx = ch - 'a';
 						if (!curTrie->children[idx]) break;
 						curTrie = curTrie->children[idx].get();
 						accum.push_back(ch);
 						if (curTrie->isWord) {
+							bool isNewMatch = true;
 							if (_dictWords) {
+								isNewMatch = false;
 								for (uint32_t i = 0; i < _dictionarySize; ++i) {
 									if (!_matchedFlags[i] && _dictWords[i] == accum) {
 										_matchedFlags[i] = 1;
-										_matchedWords[_matchCount] = accum;
-										_matchX[_matchCount] = c;
-										_matchY[_matchCount] = r;
-										++_matchCount;
+										isNewMatch = true;
 										break;
 									}
 								}
-							} else {
+							}
+
+							if (isNewMatch) {
 								_matchedWords[_matchCount] = accum;
 								_matchX[_matchCount] = c;
 								_matchY[_matchCount] = r;
@@ -558,7 +536,8 @@ void WordSearch::outputResults(const std::string& outputFile, const PerformanceR
 	}
 
 	// Number of words matched: n
-	out << "Number of words matched: " << _matchCount << "\n\n";
+	out << "Number of words matched: " << _matchCount << "\n";
+	out << "\n";
 
 	// Words matched in grid:
 	out << "Words matched in grid:\n";
@@ -579,22 +558,28 @@ void WordSearch::outputResults(const std::string& outputFile, const PerformanceR
 	out << "\n";
 
 	// Number of grid cells visited: n
-	out << "Number of grid cells visited: " << _gridCellsVisited << "\n\n";
+	out << "Number of grid cells visited: " << _gridCellsVisited << "\n";
+	out << "\n";
 
 	// Number of dictionary entries visited: n
-	out << "Number of dictionary entries visited: " << _dictionaryEntriesVisited << "\n\n";
+	out << "Number of dictionary entries visited: " << _dictionaryEntriesVisited << "\n";
+	out << "\n";
 
 	// Times in seconds (floating point)
 	auto toSeconds = [](const std::chrono::microseconds& u) -> double {
 		return static_cast<double>(u.count()) / 1e6;
 	};
 
-	out << "Time to populate grid: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreatePuzzle) << "\n\n";
-	out << "Time to populate dictionary: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreateDictionary) << "\n\n";
-	out << "Time to solve puzzle: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToSolve) << "\n\n";
+	out << "Time to populate grid: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreatePuzzle) << "\n";
+	out << "\n";
+	out << "Time to populate dictionary: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToCreateDictionary) << "\n";
+	out << "\n";
+	out << "Time to solve puzzle: " << std::fixed << std::setprecision(6) << toSeconds(data.timeToSolve) << "\n";
+	out << "\n";
 
 	// Size of structures (bytes). Main stores returned sizes in PerformanceResult
-	out << "Size of the grid data structure: " << data.puzzleSize << "\n\n";
+	out << "Size of the grid data structure: " << data.puzzleSize << "\n";
+	out << "\n";
 	out << "Size of the dictionary data structure: " << data.dictionarySize << "\n";
 
 	out.close();

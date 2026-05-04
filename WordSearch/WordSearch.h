@@ -15,8 +15,7 @@ struct PerformanceResult
 	std::chrono::microseconds timeToSolve;
 };
 
-// Node used by the advanced (linked) puzzle representation.
-// Eight directional links (nullptr when neighbor out-of-bounds).
+// Node for advanced puzzle that contains eight pointers one for each neighbour
 struct Node
 {
 	char ch;
@@ -28,44 +27,45 @@ struct Node
 	Node* upRight = nullptr;
 	Node* downLeft = nullptr;
 	Node* downRight = nullptr;
+
+	Node() = default;
+
+	// Prevent copying
+	Node(const Node&) = delete;
+	Node& operator=(const Node&) = delete;
 };
 
-// Trie node used by the advanced dictionary (prefix tree).
-// Uses 26 children for ASCII letters 'a'..'z' (case-insensitive).
+// Trie node for advanced dictionary
 struct TrieNode
 {
 	bool isWord = false;
 	std::unique_ptr<TrieNode> children[26];
 };
 
-class WordSearch
+class WordSearch final
 {
+	// file names
 	const std::string _puzzleFile;
 	const std::string _dictionaryFile;
-
-	// switched to a single contiguous buffer for the grid for better locality
-	// and lower allocation overhead
+	// simple and advanced grids
 	std::unique_ptr<char[]> _grid;
-
-	// advanced puzzle representation (linked nodes)
 	std::unique_ptr<Node[]> _nodeGrid;
 
 	uint32_t _puzzleSize = 0;
 
-	// Dictionary kept as before (simple form)
+	// Dictionary data structures
 	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
+	std::unique_ptr<TrieNode> _trieRoot;
+
 	uint32_t _dictionarySize = 0;
 	uint32_t _maxWordLength = 0;
 
-	// advanced dictionary: root of the trie
-	std::unique_ptr<TrieNode> _trieRoot;
-
-	// result storage (no std::vector)
-	std::unique_ptr<std::string[]> _dictWords;     // canonical dictionary words (one per dictionary entry)
-	std::unique_ptr<char[]> _matchedFlags;         // 0/1 flags per dictionary entry
-	std::unique_ptr<std::string[]> _matchedWords;  // matched words (store copy)
-	std::unique_ptr<uint32_t[]> _matchX;          // starting column per match
-	std::unique_ptr<uint32_t[]> _matchY;          // starting row per match
+	// result storage for output file
+	std::unique_ptr<std::string[]> _dictWords;     
+	std::unique_ptr<char[]> _matchedFlags;         
+	std::unique_ptr<std::string[]> _matchedWords;  
+	std::unique_ptr<uint32_t[]> _matchX;          
+	std::unique_ptr<uint32_t[]> _matchY;        
 	uint32_t _matchCount = 0;
 	std::unique_ptr<std::string[]> _unmatchedWords;
 	uint32_t _unmatchedCount = 0;
@@ -75,6 +75,12 @@ class WordSearch
 
 public:
 	WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile);
+
+	WordSearch(const WordSearch&) = delete;
+	WordSearch& operator=(const WordSearch&) = delete;
+
+	WordSearch(WordSearch&&) = default;
+	WordSearch& operator=(WordSearch&&) = default;
 
 	uint32_t createSimplePuzzle(std::chrono::microseconds& duration);
 	uint32_t createAdvancedPuzzle(std::chrono::microseconds& duration);

@@ -3,7 +3,9 @@
 #include <chrono>
 #include <string>
 #include <memory>
+#include <cstdint>
 
+// Performance measurement container
 struct PerformanceResult
 {
 	uint32_t puzzleSize;
@@ -11,6 +13,29 @@ struct PerformanceResult
 	std::chrono::microseconds timeToCreatePuzzle;
 	std::chrono::microseconds timeToCreateDictionary;
 	std::chrono::microseconds timeToSolve;
+};
+
+// Node used by the advanced (linked) puzzle representation.
+// Eight directional links (nullptr when neighbor out-of-bounds).
+struct Node
+{
+	char ch;
+	Node* up = nullptr;
+	Node* down = nullptr;
+	Node* left = nullptr;
+	Node* right = nullptr;
+	Node* upLeft = nullptr;
+	Node* upRight = nullptr;
+	Node* downLeft = nullptr;
+	Node* downRight = nullptr;
+};
+
+// Trie node used by the advanced dictionary (prefix tree).
+// Uses 26 children for ASCII letters 'a'..'z' (case-insensitive).
+struct TrieNode
+{
+	bool isWord = false;
+	std::unique_ptr<TrieNode> children[26];
 };
 
 class WordSearch
@@ -23,10 +48,16 @@ class WordSearch
 	std::unique_ptr<char[]> _grid;
 	uint32_t _puzzleSize = 0;
 
-	// Dictionary kept as before
+	// advanced puzzle representation (linked nodes)
+	std::unique_ptr<Node[]> _nodeGrid;
+
+	// Dictionary kept as before (simple form)
 	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
 	uint32_t _dictionarySize = 0;
 	uint32_t _maxWordLength = 0;
+
+	// advanced dictionary: root of the trie
+	std::unique_ptr<TrieNode> _trieRoot;
 
 public:
 	WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile);

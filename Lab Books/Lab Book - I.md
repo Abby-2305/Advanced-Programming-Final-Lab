@@ -87,7 +87,7 @@ If i was to improve the design i would add validation checks to all files that a
 ### Performance Analysis
 Within the program, six different combinations were used to find the most memory efficient and time efficient solution. In the table below I put the results together for easy comparison. All the tests used the same grid and the same list of words to find for  fair comparison. Because each combination had the exact same words found and not found these statistics are not included in the table because they are the same so don’t need to be compared.
 | Puzzle | Dictionary | Number of Grid Cells Visited | Time to Populate Grid (microseconds) | Time to Populate Dictionary (microseconds) | Time to solve puzzle (microseconds) | Size of the Grid Data Structure (bytes) | Size of the Dictionary Data Structure (bytes) | Total Time (microseconds) | Total bytes (microseconds) |
-|--------------------------------------------------------------------------|
+| ------ |----------- | ---------------------------- | ------------------------------------ | ------------------------------------------ | ----------------------------------- | --------------------------------------- | --------------------------------------------- | ------------------------- | -------------------------- |
 | Simple   | Simple   | 2405 | 324 | 188 | 32 | 89   | 2108  | 544 | 2197  |
 | Simple   | Advanced | 3262 | 201 | 152 | 47 | 89   | 11024 | 400 | 11113 |
 | Simple   | Compact  | 3262 | 577 | 227 | 53 | 89   | 5736  | 857 | 5825  |

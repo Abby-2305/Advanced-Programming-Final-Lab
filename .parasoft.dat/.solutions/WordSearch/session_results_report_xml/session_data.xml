@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ResultsSession>
-   <SessionData configName="500083 rule set 2025" configPseudoUrl="c++test.user://500083 rule set 2025" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:WordSearch:??true??false??" runId="" startTime="1777958474716" tool="c++test">
+   <SessionData configName="500083 rule set 2025" configPseudoUrl="c++test.user://500083 rule set 2025" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:WordSearch:??true??false??" runId="" startTime="1777958617892" tool="c++test">
       <TestParameters cmdLn="C++test: -config c++test.user://500083 rule set 2025 "/>
       <Authors>
          <Author id="dev1" name="897888"/>
@@ -15,10 +15,10 @@
    </Locations>
    <CodingStandards>
       <TestedFilesDetails>
-         <Total name="Suppressed / Total" supp="0" total="9">
-            <Project name="WordSearch" supp="0" total="9">
-               <Res name="Source Files" supp="0" total="9">
-                  <Res loc="WordSearch/WordSearch/Source Files/WordSearch.cpp" locType="sr" name="WordSearch.cpp" supp="0" total="9"/>
+         <Total name="Suppressed / Total" supp="0" total="4">
+            <Project name="WordSearch" supp="0" total="4">
+               <Res name="Source Files" supp="0" total="4">
+                  <Res loc="WordSearch/WordSearch/Source Files/WordSearch.cpp" locType="sr" name="WordSearch.cpp" supp="0" total="4"/>
                   <Res name="Main.cpp" supp="0" total="0"/>
                </Res>
                <Res name="Header Files" supp="0" total="0">

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-05-05" date="05/05/26 06:21:14" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-10" project="Default Project" tag="500083 rule set 2025" time="2026-05-05T06:21:14+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="897888">
+<ResultsSession buildId="Default Project-2026-05-05" date="05/05/26 06:23:37" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-10" project="Default Project" tag="500083 rule set 2025" time="2026-05-05T06:23:37+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="897888">
    <TestParameters cmdLn="C++test: -config c++test.user://500083 rule set 2025 "/>
    <TestConfig machine="FENNER-177-10" name="500083 rule set 2025" pseudoUrl="c++test.user://500083 rule set 2025" user="897888"/>
    <Authors>
@@ -23,9 +23,9 @@
          <ScopeProjectInfo fltFiles="3" fltLns="939" project="WordSearch/WordSearch" totFiles="3" totLns="939"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:13">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:12">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="3" checkedLns="939" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="9" totFiles="3" totLns="939"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="3" checkedLns="939" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="4" totFiles="3" totLns="939"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -144,7 +144,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Declare local variable as const whenever possible" id="CODSTA-CPP-53" sev="3">
-               <Stats authTot="4;" total="4"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Member functions shall be declared const whenever possible" id="CODSTA-CPP-54" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -456,7 +456,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Variables will not be introduced until they can be initialized with meaningful values" id="OPT-26" sev="2">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -564,7 +564,7 @@
             </Category>
             <Category desc="Coding Conventions" name="CODSTA" total="570">
                <Category desc="Coding Conventions for C++" name="CODSTA-CPP" total="136">
-                  <Stats authTot="4;" total="4"/>
+                  <Stats authTot="0;" total="0"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
                   <Stats authTot="0;" total="0"/>
@@ -596,7 +596,7 @@
                <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Optimization" name="OPT" total="54">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Possible Bugs" name="PB" total="90">
                <Stats authTot="0;" total="0"/>
@@ -618,11 +618,8 @@
             </Category>
          </CategoriesList>
          <SeverityList>
-            <Severity id="2">
-               <Stats authTot="1;" total="1"/>
-            </Severity>
             <Severity id="3">
-               <Stats authTot="8;" total="8"/>
+               <Stats authTot="4;" total="4"/>
             </Severity>
          </SeverityList>
       </Rules>

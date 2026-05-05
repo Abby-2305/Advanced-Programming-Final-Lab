@@ -273,7 +273,7 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration)
 {
 	std::cout << "Creating compact dictionary..." << std::endl;
-	uint32_t byteSize = 0;
+	uint32_t byteSize;
 	const auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream in(_dictionaryFile);
@@ -437,12 +437,12 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 						char const ch = norm(_grid[rr * _puzzleSize + cc]);
 						if (ch < 'a' || ch > 'z') break;
 						int const idx = ch - 'a';
-						int32_t next = _compactTrie[cur].children[idx];
+						const int32_t next = _compactTrie[cur].children[idx];
 						if (next == -1) break;
 						cur = next;
 						accum.push_back(ch);
 						if (_compactTrie[cur].isWord) {
-							int32_t widx = _compactTrie[cur].wordIndex;
+							const int32_t widx = _compactTrie[cur].wordIndex;
 							if (widx >= 0 && static_cast<uint32_t>(widx) < _dictionarySize && !_matchedFlags[widx]) {
 								_matchedFlags[widx] = 1;
 								_matchedWords[_matchCount] = _dictWords ? _dictWords[widx] : accum;
@@ -480,12 +480,12 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 						char const ch = norm(curNode->ch);
 						if (ch < 'a' || ch > 'z') break;
 						int const idx = ch - 'a';
-						int32_t next = _compactTrie[curTrie].children[idx];
+						const int32_t next = _compactTrie[curTrie].children[idx];
 						if (next == -1) break;
 						curTrie = next;
 						accum.push_back(ch);
 						if (_compactTrie[curTrie].isWord) {
-							int32_t widx = _compactTrie[curTrie].wordIndex;
+							const int32_t widx = _compactTrie[curTrie].wordIndex;
 							if (widx >= 0 && static_cast<uint32_t>(widx) < _dictionarySize && !_matchedFlags[widx]) {
 								_matchedFlags[widx] = 1;
 								_matchedWords[_matchCount] = _dictWords ? _dictWords[widx] : accum;

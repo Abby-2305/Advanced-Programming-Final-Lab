@@ -39,6 +39,7 @@ classDiagram
     }
 
     class Node {
+        <<struct>>
         +char ch
         +Node* up
         +Node* down
@@ -51,17 +52,20 @@ classDiagram
     }
 
     class TrieNode {
+        <<struct>>
         +bool isWord
         +unique_ptr~TrieNode~ children[26]
     }
 
     class CompactTrieNode {
+        <<struct>>
         +int32_t children[26]
         +bool isWord
         +int32_t wordIndex
     }
 
     class PerformanceResult {
+        <<struct>>
         +uint32_t puzzleSize
         +uint32_t dictionarySize
         +chrono::microseconds timeToCreatePuzzle
@@ -69,11 +73,10 @@ classDiagram
         +chrono::microseconds timeToSolve
     }
 
-    WordSearch --> Node : advanced puzzle uses
-    WordSearch --> TrieNode : advanced dictionary uses
-    WordSearch --> CompactTrieNode : compact dictionary uses
-    WordSearch --> dictWords : stores canonical words
-    WordSearch ..> PerformanceResult : outputs
+    WordSearch --> Node : Used by advanced puzzle
+    WordSearch --> TrieNode : Used by advanced dictionary
+    WordSearch --> CompactTrieNode : Used by compact dictionary
+    WordSearch ..> PerformanceResult : File outputs
 ```
 
 One of the advantages of this design is that any of the puzzle grids can be used with any of the dictionaries. This allows comparisons to be made to find the most memory and time efficient way of solving the wordsearch. All the structures also have a range of complexity making it more flexible for finding the best approach. The creation of helper functions also makes use of code reuse to avoid duplicate code in the creation of dictionaries.  Dictionaries also have code that resizes them if they are too small which means tat these dictionaries will work with large lists of words that need to be found. 

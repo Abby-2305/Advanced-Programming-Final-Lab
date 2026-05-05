@@ -84,3 +84,30 @@ One of the advantages of this design is that any of the puzzle grids can be used
 One of the weaknesses for the design is that in the method required for solving the puzzle, there is a large list of if-statements which makes the program difficult to read due to the large number of code lines there are. Each puzzle and dictionary combination has its own if statement which leads to repetition. There are also no validation checks for the reading from the file. The program assumes that the first line of a puzzle file is the size of the grid and that it matches the size of the grid too. This means that if someone was to put an incorrect size the program would break. The more advanced data structures also use more memory due to the large number of pointers that is used for each data structure.
 
 If i was to improve the design i would add validation checks to all files that are being read from to ensure it matches the expected layout. I would also use vector instead of arrays for automatic memory management instead of manual memory allocation.Another improvement i would make is improving how the puzzle is solved by using a traversal template to avoid the long list of if statements making any future changes easier to implement and also making the program easier to read.
+### Performance Analysis
+Within the program, six different combinations were used to find the most memory efficient and time efficient solution. In the table below I put the results together for easy comparison. All the tests used the same grid and the same list of words to find for  fair comparison. Because each combination had the exact same words found and not found these statistics are not included in the table because they are the same so don’t need to be compared.
+| Puzzle | Dictionary | Number of Grid Cells Visited | Time to Populate Grid (microseconds) | Time to Populate Dictionary (microseconds) | Time to solve puzzle (microseconds) | Size of the Grid Data Structure (bytes) | Size of the Dictionary Data Structure (bytes) | Total Time (microseconds) | Total bytes (microseconds) |
+|--------------------------------------------------------------------------|
+| Simple   | Simple   | 2405 | 324 | 188 | 32 | 89   | 2108  | 544 | 2197  |
+| Simple   | Advanced | 3262 | 201 | 152 | 47 | 89   | 11024 | 400 | 11113 |
+| Simple   | Compact  | 3262 | 577 | 227 | 53 | 89   | 5736  | 857 | 5825  |
+| Advanced | Simple   | 2405 | 128 | 150 | 31 | 5840 | 2108  | 309 | 7948  |
+| Advanced | Advanced | 3262 | 144 | 363 | 36 | 5840 | 11024 | 543 | 16864 |
+| Advanced | Compact  | 3262 | 228 | 236 | 30 | 5840 | 5736  | 494 | 11576 |
+
+First we will look at the metrics for the individual metrics because the times are varied across the different combinations. The simple puzzle grid had a time range from 201 - 577 and a byte size of 89 whilst the advanced puzzle grid had a range from 128 - 228 and a byte size of 5840. This shows that the advanced puzzle hs a faster population timemaking it the most time efficient. The simple puzzle has more variance which could be because of array resizing. The simple grid also used up less memory which made the simple grid the most memory efficient.
+
+The simple dictionary had a time range from 150 - 188 and a size of 2108. The advanced dictionary had a time range from 152 - 363 and a size of 11024. The compact dictionary had a tme range from 227 - 236 and a size of 5736. This means that in terms of time efficiency, the simple dictionary is the best one and it is unclear between the other two which is worse because the times of the compact dictionary fit inside the time range of the advanced dictionary. The simple dictionary is the most memory efficient dictionary and the advanced dictionary is the least memory efficient dictionary.
+
+If we look at solve time for each combination, they are all really similar. The combination that produced the fastest solve time is advanced puzzle with the compact dictionary which would make this the most time efficient solution however, the program needs to be tested on a larger grid to find the most time efficient solution because of how similar the times are and the time variance that does occur as demonstrated by the grid data structures and the dictionary data structures.
+
+The advanced grid was the most time efficient grid and the simple dictionary was the most time efficient dictionary for the provided grid and dictionary. The advanced grid and simple dictionary did produce the second fastest solution at 31 microseconds, only 1 microsecond slower than the advanced grid with the compact dictionary so this makes the advanced grid and simple dictionary the most time efficient combination. This combination is also the third most memory efficient combination so the best combination for smaller grids and dictionaries out of the six that were tested is the advanced grid and the simple dictionary.
+ 
+For small dictionaries like the one the program is tested on, it is more efficient to select words from the dictionary and search for them in the grid as demonstrated by the simple dictionaries that demonstrate very low solution times when implemented and also less nodes visited. However, if there was a larger list of words to find, it would be a time consuming solution and it would be more time efficient to visit each letter in the grid and attempt to match sequences against the dictionary like the advanced dictionary and the compact dictionary do.
+
+Overall from the results shown, the advanced grid and the simple dictionary is the most efficient for small grids and dictionaries however, if a larger grid and dictionary was used, the most efficient combination would be the advanced grid and the compact dictionary because the compact dictionary visits each letter in the grid, attempting to match the sequence against the dictionary which is better for larger dictionaries and it is the most stable out of the time taken to populate the dictionary. Also it did produce the fastest solution time.
+
+### Parasoft
+
+When parasoft was run on the final program there were o severity warnings as shown by the final parasoft report: 
+![Parasoft](Parasoft.png)

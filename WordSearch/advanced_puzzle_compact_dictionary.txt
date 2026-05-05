@@ -15,11 +15,11 @@ Number of grid cells visited: 3262
 
 Number of dictionary entries visited: 7
 
-Time to populate grid: 0.000115
+Time to populate grid: 0.000228
 
-Time to populate dictionary: 0.000084
+Time to populate dictionary: 0.000236
 
-Time to solve puzzle: 0.000031
+Time to solve puzzle: 0.000030
 
 Size of the grid data structure: 5840
 

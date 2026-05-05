@@ -47,16 +47,12 @@ struct TrieNode
 // This reduces per-node allocation overhead and pointer space, improving both memory and traversal speed.
 struct CompactTrieNode
 {
-	int32_t children[26];
+	int32_t children[26] = {
+		-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+		-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+	};
 	bool isWord = false;
 	int32_t wordIndex = -1;
-
-	CompactTrieNode()
-	{
-		isWord = false;
-		wordIndex = -1;
-		for (int i = 0; i < 26; ++i) children[i] = -1;
-	}
 };
 
 class WordSearch final

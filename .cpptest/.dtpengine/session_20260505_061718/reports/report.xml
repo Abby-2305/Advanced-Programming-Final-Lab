@@ -1,6 +1,6 @@
-<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-05-04" climode="true" endTime="2026-05-04T15:39:17+01:00" execEnv="win32_x86_64" hasViols="true" id="1775945810116" lang="en_GB" machine="RB-321-14" prjModule="WordSearch" project="" tag="500083 rule set 2025" time="2026-05-04T15:39:09+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="897888">
-   <TestParameters cmdLn="cpptestcli -settings C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260504_153903\engine.properties -config user://500083 rule set 2025 -input C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260504_153903\bdf.lst"/>
-   <TestConfig machine="RB-321-14" name="500083 rule set 2025" pseudoUrl="user://500083 rule set 2025" user="897888"/>
+<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-05-05" climode="true" endTime="2026-05-05T06:17:33+01:00" execEnv="win32_x86_64" hasViols="true" id="1777199403170" lang="en_GB" machine="FENNER-177-10" prjModule="WordSearch" project="" tag="500083 rule set 2025" time="2026-05-05T06:17:26+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="897888">
+   <TestParameters cmdLn="cpptestcli -settings C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260505_061718\engine.properties -config user://500083 rule set 2025 -input C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260505_061718\bdf.lst"/>
+   <TestConfig machine="FENNER-177-10" name="500083 rule set 2025" pseudoUrl="user://500083 rule set 2025" user="897888"/>
    <Authors>
       <Author id="dev1" name="897888"/>
    </Authors>
@@ -25,13 +25,15 @@
       <StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2" ver10x="1"/>
       <StorageInfo ownerId="" resultId="IUnitTestViolation" ver="1" ver10x="1"/>
    </VersionInfos>
-   <Goals tsks="1">
+   <Goals tsks="12">
       
    </Goals>
    <Scope>
       <Repositories/>
       <Locations>
-         <Loc auth="897888" hash="2107986314" locRef="1" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/WordSearch.cpp" totLns="602" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.cpp"/>
+         <Loc auth="897888" hash="1471081159" locRef="1" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/Main.cpp" totLns="75" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/Main.cpp"/>
+         <Loc auth="897888" hash="-1219776125" locRef="2" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/WordSearch.cpp" totLns="751" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.cpp"/>
+         <Loc auth="897888" hash="919780424" locRef="3" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Header Files/WordSearch.h" totLns="117" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.h"/>
       </Locations>
    </Scope>
    
@@ -39,26 +41,26 @@
 
    <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:07">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="1" checkedLns="602" id="WordSearch" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="1" totFiles="1" totLns="602"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="3" checkedLns="943" id="WordSearch" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="12" totFiles="3" totLns="943"/>
       </Projects>
       
       
       <Rules>
          <CategoriesList>
-            <Category authTot="0;" authUrg="0;" desc="Code Duplication Detection" name="CDD" rules="4" total="0"/>
+            <Category authTot="4;" authUrg="4;" desc="Code Duplication Detection" name="CDD" rules="4" total="4"/>
             <Category authTot="0;" authUrg="0;" desc="Coding Conventions" name="CODSTA" rules="570" total="0">
-               <Category authTot="1;" authUrg="1;" desc="Coding Conventions for C++" name="CODSTA-CPP" rules="136" total="1"/>
+               <Category authTot="4;" authUrg="4;" desc="Coding Conventions for C++" name="CODSTA-CPP" rules="136" total="4"/>
                <Category authTot="0;" authUrg="0;" desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" rules="82" total="0"/>
             </Category>
             <Category authTot="0;" authUrg="0;" desc="Exceptions" name="EXCEPT" rules="27" total="0"/>
-            <Category authTot="0;" authUrg="0;" desc="Initialization" name="INIT" rules="25" total="0"/>
+            <Category authTot="2;" authUrg="2;" desc="Initialization" name="INIT" rules="25" total="2"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C 1998" name="MISRA" rules="62" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C 2004" name="MISRA2004" rules="226" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C++ 2008" name="MISRA2008" rules="346" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Memory and Resource Management" name="MRM" rules="67" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Naming Conventions" name="NAMING" rules="107" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Object Oriented" name="OOP" rules="63" total="0"/>
-            <Category authTot="0;" authUrg="0;" desc="Optimization" name="OPT" rules="54" total="0"/>
+            <Category authTot="2;" authUrg="2;" desc="Optimization" name="OPT" rules="54" total="2"/>
             <Category authTot="0;" authUrg="0;" desc="Possible Bugs" name="PB" rules="90" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Physical File Organization" name="PFO" rules="12" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Portability" name="PORT" rules="40" total="0"/>
@@ -68,7 +70,7 @@
          </CategoriesList>
          <RulesList>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid function duplication" id="CDD-DUPM" sev="2" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid code duplication" id="CDD-DUPC" sev="3" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="4;" authUrg="4;" cat="CDD" desc="Avoid code duplication" id="CDD-DUPC" sev="3" total="4"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid duplication of #include directives" id="CDD-DUPI" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid string literal duplication" id="CDD-DUPS" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA" desc="Local variables should not use the same names as member variables" id="CODSTA-44" sev="1" total="0"/>
@@ -105,7 +107,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Have the non-const version call the const version of member function instead of duplicating the const version definition" id="CODSTA-CPP-44" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Do not define inline functions in source files" id="CODSTA-CPP-51" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Consider using the natural relationship between the assignment version of an operator and the stand-alone version" id="CODSTA-CPP-52" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="CODSTA-CPP" desc="Declare local variable as const whenever possible" id="CODSTA-CPP-53" sev="3" total="1"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="4;" authUrg="4;" cat="CODSTA-CPP" desc="Declare local variable as const whenever possible" id="CODSTA-CPP-53" sev="3" total="4"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Member functions shall be declared const whenever possible" id="CODSTA-CPP-54" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Literal zero (0) shall not be used as the null-pointer-constant" id="CODSTA-CPP-63" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="The unary &amp; operator shall not be overloaded" id="CODSTA-CPP-68" sev="3" total="0"/>
@@ -135,7 +137,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="List members in an initialization list in the order in which they are declared" id="INIT-10" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Avoid initialization order problems across translation units by replacing non-local static objects with local static objects" id="INIT-12" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Do not assume that members are initialized in any special order in constructors" id="INIT-13" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Prefer initialization to assignment in constructors" id="INIT-14" sev="5" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="2;" authUrg="2;" cat="INIT" desc="Prefer initialization to assignment in constructors" id="INIT-14" sev="5" total="2"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA" desc="All automatic variables shall have been assigned a value before being used" id="MISRA-030" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA2004" desc="Assignment operators shall not be used in expressions that yield a Boolean value" id="MISRA2004-13_1" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA2004" desc="Floating-point expressions shall not be tested for equality or inequality" id="MISRA2004-13_3" sev="3" total="0"/>
@@ -209,13 +211,13 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OOP" desc="Consider use composition instead of private inheritance" id="OOP-14" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OOP" desc="Prefer composition when don't need inheritance" id="OOP-37" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Eliminate unused parameters" id="OPT-03" sev="2" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Variables will not be introduced until they can be initialized with meaningful values" id="OPT-26" sev="2" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT" desc="Variables will not be introduced until they can be initialized with meaningful values" id="OPT-26" sev="2" total="1"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is +, -, *, /, %" id="OPT-07" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is &amp;, |, ^, &lt;&lt;, >>" id="OPT-08" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Pass objects by reference instead of by value" id="OPT-14" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Global function containing recursion, loops or virtual function call should not be inlined" id="OPT-16" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Member function containing recursion or loops should not be inlined" id="OPT-18" sev="3" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT" desc="Member function containing recursion or loops should not be inlined" id="OPT-18" sev="3" total="1"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Consider using op= instead of stand-alone op" id="OPT-19" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Postpone variable definitions as long as possible" id="OPT-20" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Every switch statement shall have at least two switch-clauses" id="OPT-39" sev="3" total="0"/>
@@ -245,7 +247,9 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="TEMPL" desc="In template classes use 'typename' to identify nested dependent type names" id="TEMPL-05" sev="3" total="0"/>
          </RulesList>
          <SeverityList>
-            <Severity authTot="1;" authUrg="1;" id="3" total="1"/>
+            <Severity authTot="1;" authUrg="1;" id="2" total="1"/>
+            <Severity authTot="9;" authUrg="9;" id="3" total="9"/>
+            <Severity authTot="2;" authUrg="2;" id="5" total="2"/>
          </SeverityList>
       </Rules>
       
@@ -253,14 +257,49 @@
 
       
   <StdViols>
-    <StdViol msg="Declare local variable 'wd' as const" ln="367" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="367" sev="3" auth="897888" locRef="1" rule="CODSTA-CPP-53" lnHash="1217792962" rule.header="Declare local variable as const whenever possible" tool="c++test" lineHash="1217792962" unbViolId="862b5f1f-005c-3382-a339-1d47c084090e" locStartPos="15" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="e1a0bcf4-ae53-3481-a1c8-ec8560e930ba" locEndPos="16" locType="sr" urgent="true" hash="2107986314" locEndLn="367" goals="1,"/>
+    <DupViol msg="Duplicated code: 'unsigned const char ch = static_cast&lt;unsigned char>(line[i])...'" ln="215" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="215" sev="3" auth="897888" locRef="2" rule="CDD-DUPC" lnHash="823150081" rule.header="Avoid code duplication" tool="c++test" lineHash="823150081" unbViolId="1fb56966-9c60-3d12-91ad-5cbe24ca856f" locStartPos="3" analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" lang="cpp" violId="186d63b1-be36-3bd5-a306-55fb1ab8852d" locType="sr" locEndPos="13" urgent="true" hash="-1219776125" locEndLn="222" goals="1,">
+      <ElDescList>
+        <ElDesc lineHash="823150081" ln="215" srcRngStartPos="3" srcRngEndPos="13" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="215" srcRngEndLn="222" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 215] Duplicated code in file 'WordSearch.cpp'" rngLn="215"/>
+        <ElDesc lineHash="823150081" ln="305" srcRngStartPos="3" srcRngEndPos="13" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="305" srcRngEndLn="312" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 305] Duplicated code in file 'WordSearch.cpp'" rngLn="305"/>
+      </ElDescList>
+    </DupViol>
+    <DupViol msg="Duplicated code: 'if (countWords == cap) {&#x9;&#x9;&#x9;const uint32_t newCap = cap * 2;&#x9;...'" ln="238" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="238" sev="3" auth="897888" locRef="2" rule="CDD-DUPC" lnHash="1580122737" rule.header="Avoid code duplication" tool="c++test" lineHash="1580122737" unbViolId="f30a82db-c4b6-31a8-892d-1a92884fb3df" locStartPos="2" analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" lang="cpp" violId="440f1ba8-9623-39c1-affd-6d2a0bd4df8f" locType="sr" locEndPos="57" urgent="true" hash="-1219776125" locEndLn="248" goals="1,">
+      <ElDescList>
+        <ElDesc lineHash="1580122737" ln="238" srcRngStartPos="2" srcRngEndPos="57" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="238" srcRngEndLn="248" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 238] Duplicated code in file 'WordSearch.cpp'" rngLn="238"/>
+        <ElDesc lineHash="1580122737" ln="335" srcRngStartPos="2" srcRngEndPos="57" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="335" srcRngEndLn="345" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 335] Duplicated code in file 'WordSearch.cpp'" rngLn="335"/>
+      </ElDescList>
+    </DupViol>
+    <DupViol msg="Duplicated code: 'in.close();&#x9;_dictionarySize = wordCount;&#x9;// shrink _dictWord...'" ln="251" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="251" sev="3" auth="897888" locRef="2" rule="CDD-DUPC" lnHash="873007458" rule.header="Avoid code duplication" tool="c++test" lineHash="873007458" unbViolId="6da80ea7-2eef-3a26-87e1-6b70ba5844f6" locStartPos="1" analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" lang="cpp" violId="2bda1c81-1f1b-32f1-bc51-93120ec366a0" locType="sr" locEndPos="2" urgent="true" hash="-1219776125" locEndLn="260" goals="1,">
+      <ElDescList>
+        <ElDesc lineHash="873007458" ln="251" srcRngStartPos="1" srcRngEndPos="2" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="251" srcRngEndLn="260" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 251] Duplicated code in file 'WordSearch.cpp'" rngLn="251"/>
+        <ElDesc lineHash="873007458" ln="348" srcRngStartPos="1" srcRngEndPos="2" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="348" srcRngEndLn="357" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 348] Duplicated code in file 'WordSearch.cpp'" rngLn="348"/>
+      </ElDescList>
+    </DupViol>
+    <StdViol msg="'byteSize' initialized with a dummy value" ln="276" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="276" sev="2" auth="897888" locRef="2" rule="OPT-26" lnHash="-401446660" rule.header="Variables will not be introduced until they can be initialized with meaningful values" tool="c++test" lineHash="-401446660" unbViolId="676f16be-4212-39a0-bd6e-cfe88caa8eca" locStartPos="10" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="520d1295-ada6-3cad-82e9-8ca8553cc2f5" locEndPos="11" locType="sr" urgent="true" hash="-1219776125" locEndLn="276" goals="1,"/>
+    <StdViol msg="Declare local variable 'next' as const" ln="440" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="440" sev="3" auth="897888" locRef="2" rule="CODSTA-CPP-53" lnHash="-119234714" rule.header="Declare local variable as const whenever possible" tool="c++test" lineHash="-119234714" unbViolId="27e9e31f-3647-34d7-8cc5-653902a3f07d" locStartPos="14" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="2b7b944e-1bd6-319a-842b-70d1964a7ca3" locEndPos="15" locType="sr" urgent="true" hash="-1219776125" locEndLn="440" goals="1,"/>
+    <StdViol msg="Declare local variable 'widx' as const" ln="445" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="445" sev="3" auth="897888" locRef="2" rule="CODSTA-CPP-53" lnHash="1323068094" rule.header="Declare local variable as const whenever possible" tool="c++test" lineHash="1323068094" unbViolId="31f4c3f8-178e-37bd-8b5a-3afd8ff529dd" locStartPos="15" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="43c1467e-0b7d-3b81-b5d0-43817e6f4cf1" locEndPos="16" locType="sr" urgent="true" hash="-1219776125" locEndLn="445" goals="1,"/>
+    <DupViol msg="Duplicated code: 'if (widx >= 0 &amp;&amp; static_cast&lt;uint32_t>(widx) &lt; _dictionarySi...'" ln="446" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="446" sev="3" auth="897888" locRef="2" rule="CDD-DUPC" lnHash="-548880655" rule.header="Avoid code duplication" tool="c++test" lineHash="-548880655" unbViolId="b47a492f-4e22-38b1-ac07-7333457899f6" locStartPos="7" analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" lang="cpp" violId="ecde82a8-fd2f-3010-ada6-e61b50091dc6" locType="sr" locEndPos="8" urgent="true" hash="-1219776125" locEndLn="458" goals="1,">
+      <ElDescList>
+        <ElDesc lineHash="-548880655" ln="446" srcRngStartPos="7" srcRngEndPos="8" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="446" srcRngEndLn="458" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 446] Duplicated code in file 'WordSearch.cpp'" rngLn="446"/>
+        <ElDesc lineHash="-548880655" ln="489" srcRngStartPos="7" srcRngEndPos="8" locRef="2" locType="sr" srcRnghash="-1219776125" srcRngStartln="489" srcRngEndLn="500" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 489] Duplicated code in file 'WordSearch.cpp'" rngLn="489"/>
+      </ElDescList>
+    </DupViol>
+    <StdViol msg="Declare local variable 'next' as const" ln="483" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="483" sev="3" auth="897888" locRef="2" rule="CODSTA-CPP-53" lnHash="1649289376" rule.header="Declare local variable as const whenever possible" tool="c++test" lineHash="1649289376" unbViolId="561ecfdc-a433-316b-9735-843256cf8ce1" locStartPos="14" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="3b973745-3939-3cde-870a-51113f4fc9fc" locEndPos="15" locType="sr" urgent="true" hash="-1219776125" locEndLn="483" goals="1,"/>
+    <StdViol msg="Declare local variable 'widx' as const" ln="488" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="488" sev="3" auth="897888" locRef="2" rule="CODSTA-CPP-53" lnHash="1104125688" rule.header="Declare local variable as const whenever possible" tool="c++test" lineHash="1104125688" unbViolId="97bf84ad-b9b4-33a8-8e57-ab936a05b64e" locStartPos="15" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="be747027-c00d-37af-b350-0a8c477033ca" locEndPos="16" locType="sr" urgent="true" hash="-1219776125" locEndLn="488" goals="1,"/>
+    <StdViol msg="In class 'CompactTrieNode' inline function 'CompactTrieNode' contains loops" ln="54" locFile="/WordSearch/Header Files/WordSearch.h" locStartln="54" sev="3" auth="897888" locRef="3" rule="OPT-18" lnHash="-328492617" rule.header="Member function containing recursion or loops should not be inlined" tool="c++test" lineHash="-328492617" unbViolId="a9d1406a-c4b6-34ba-bca9-94be13e253e8" locStartPos="1" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="4561f4fe-d5cb-3f7a-8a85-00c836a81a12" locEndPos="2" locType="sr" urgent="true" hash="919780424" locEndLn="54" goals="1,"/>
+    <StdViol msg="Assignment in constructor 'CompactTrieNode' found. Use constructor initialization list instead" ln="56" locFile="/WordSearch/Header Files/WordSearch.h" locStartln="56" sev="5" auth="897888" locRef="3" rule="INIT-14" lnHash="-832275737" rule.header="Prefer initialization to assignment in constructors" tool="c++test" lineHash="-832275737" unbViolId="4dcbb7be-eb77-34e1-99a6-d64962b36708" locStartPos="2" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="0b547eac-b880-3bb4-94fa-1a8cade51d01" locEndPos="3" locType="sr" urgent="true" hash="919780424" locEndLn="56" goals="1,"/>
+    <StdViol msg="Assignment in constructor 'CompactTrieNode' found. Use constructor initialization list instead" ln="57" locFile="/WordSearch/Header Files/WordSearch.h" locStartln="57" sev="5" auth="897888" locRef="3" rule="INIT-14" lnHash="155794780" rule.header="Prefer initialization to assignment in constructors" tool="c++test" lineHash="155794780" unbViolId="ab18f51d-8f4c-31a5-94e9-040dec997429" locStartPos="2" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="acbdba02-7de1-3280-b0bb-5a2f208137ee" locEndPos="3" locType="sr" urgent="true" hash="919780424" locEndLn="57" goals="1,"/>
   </StdViols>
 
       <TestedFilesDetails>
-         <Total name="Total (Suppressed)" supp="0" total="1">
-            <Project id="WordSearch" name="WordSearch" supp="0" total="1">
-               <Res name="Source Files" supp="0" total="1">
-                  <Res loc="/WordSearch/Source Files/WordSearch.cpp" locRef="1" locType="sr" name="WordSearch.cpp" supp="0" total="1"/>
+         <Total name="Total (Suppressed)" supp="0" total="12">
+            <Project id="WordSearch" name="WordSearch" supp="0" total="12">
+               <Res name="Source Files" supp="0" total="9">
+                  <Res loc="/WordSearch/Source Files/Main.cpp" locRef="1" locType="sr" name="Main.cpp" supp="0" total="0"/>
+                  <Res loc="/WordSearch/Source Files/WordSearch.cpp" locRef="2" locType="sr" name="WordSearch.cpp" supp="0" total="9"/>
+               </Res>
+               <Res name="Header Files" supp="0" total="3">
+                  <Res loc="/WordSearch/Header Files/WordSearch.h" locRef="3" locType="sr" name="WordSearch.h" supp="0" total="3"/>
                </Res>
             </Project>
          </Total>

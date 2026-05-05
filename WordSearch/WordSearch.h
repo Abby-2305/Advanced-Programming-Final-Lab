@@ -70,8 +70,7 @@ class WordSearch final
 
 	uint32_t _puzzleSize = 0;
 
-	// Dictionary data structures
-	std::unique_ptr<std::unique_ptr<char[]>[]> _dictionary;
+	// Dictionary data structur
 	std::unique_ptr<TrieNode> _trieRoot;
 
 	// compact contiguous trie (new, memory & time efficient)
@@ -99,8 +98,8 @@ public:
 	WordSearch(const WordSearch&) = delete;
 	WordSearch& operator=(const WordSearch&) = delete;
 
-	WordSearch(WordSearch&&) = default;
-	WordSearch& operator=(WordSearch&&) = default;
+	WordSearch(WordSearch&&) = delete;
+	WordSearch& operator=(WordSearch&&) = delete;
 
 	uint32_t createSimplePuzzle(std::chrono::microseconds& duration);
 	uint32_t createAdvancedPuzzle(std::chrono::microseconds& duration);

@@ -23,10 +23,11 @@ uint32_t WordSearch::createSimplePuzzle(std::chrono::microseconds& duration)
 
 	std::ifstream in(_puzzleFile, std::ios::binary);
 
-	char sizeChar;
-	in.get(sizeChar); 
+	uint32_t sizeVal = 0;
+	in >> sizeVal;
 
-	_puzzleSize = static_cast<uint32_t>(sizeChar - '0');
+	_puzzleSize = sizeVal;
+
 	const uint32_t total = _puzzleSize * _puzzleSize;
 
 	_grid.reset(new char[static_cast<size_t>(total)]);
@@ -59,10 +60,11 @@ uint32_t WordSearch::createAdvancedPuzzle(std::chrono::microseconds& duration)
 
 	std::ifstream in(_puzzleFile, std::ios::binary);
 
-	char sizeChar;
-	in.get(sizeChar);
 
-	_puzzleSize = static_cast<uint32_t>(sizeChar - '0');
+	uint32_t sizeVal = 0;
+	in >> sizeVal;
+	_puzzleSize = sizeVal;
+
 	const uint32_t total = _puzzleSize * _puzzleSize;
 
 	_nodeGrid.reset(new Node[static_cast<size_t>(total)]);
@@ -131,7 +133,9 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 	}
 
 	uint32_t count = 0;
-	_dictionary.reset(new std::unique_ptr<char[]>[cap]);
+
+	_maxWordLength = 0;
+	_trieRoot.reset();
 
 	_dictWords.reset(new std::string[cap]);
 
@@ -148,27 +152,17 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 		// grow array only when necessary
 		if (count == cap) {
 			const uint32_t newCap = cap * 2;
-			auto tmp = std::unique_ptr<std::unique_ptr<char[]>[]>(new std::unique_ptr<char[]>[newCap]);
-			for (uint32_t k = 0; k < count; ++k) tmp[k] = std::move(_dictionary[k]);
-			_dictionary = std::move(tmp);
-
 			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
 			for (uint32_t k = 0; k < count; ++k) tmpWords[k] = std::move(_dictWords[k]);
 			_dictWords = std::move(tmpWords);
-
 			cap = newCap;
 		}
 
-		auto buf = std::unique_ptr<char[]>(new char[len + 1]);
-		std::memcpy(buf.get(), clean.data(), len);
-		buf[len] = '\0';
-
-		_dictionary[count] = std::move(buf);
 		_dictWords[count] = std::move(clean);
 
 		// update stats incrementally to avoid a second pass
-		byteSize += static_cast<uint32_t>(len + 1); // include null terminator
-		if (len > _maxWordLength) _maxWordLength = static_cast<uint32_t>(len);
+		byteSize += static_cast<uint32_t>(_dictWords[count].size() + 1); // include null terminator equivalent
+		if (_dictWords[count].size() > _maxWordLength) _maxWordLength = static_cast<uint32_t>(_dictWords[count].size());
 
 		++count;
 	}
@@ -177,9 +171,10 @@ uint32_t WordSearch::createSimpleDictionary(std::chrono::microseconds& duration)
 
 	_dictionarySize = count;
 
+	// compute size: total chars + array of std::string objects
 	const uint64_t charBytes = static_cast<uint64_t>(byteSize);
-	const uint64_t pointerArrayBytes = static_cast<uint64_t>(cap) * sizeof(std::unique_ptr<char[]>);
-	byteSize = charBytes + pointerArrayBytes;
+	const uint64_t stringArrayBytes = static_cast<uint64_t>(cap) * sizeof(std::string);
+	byteSize = static_cast<uint32_t>(charBytes + stringArrayBytes);
 
 	duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
 	return byteSize;
@@ -195,6 +190,7 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 
 	// ensure root exists
 	_trieRoot.reset(new TrieNode());
+	_maxWordLength = 0;
 
 
 	uint32_t cap = 64;
@@ -281,10 +277,6 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 	const auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream in(_dictionaryFile);
-	if (!in) {
-		duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
-		return 0;
-	}
 
 	// prepare storage
 	_compactTrie.clear();
@@ -293,6 +285,7 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 
 	uint32_t cap = 64;
 	_dictWords.reset(new std::string[cap]);
+	_maxWordLength = 0;
 	uint32_t countWords = 0;
 
 	uint32_t wordCount = 0;
@@ -363,10 +356,6 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 		_dictWords = std::move(trimmed);
 	}
 
-	// The nodes in the compact trie already have wordIndex values assigned in insertion order.
-	// If there were any duplicate words that caused the same node to be marked multiple times,
-	// the first marking wins; the canonical list contains the words in insertion order.
-
 	// calculate byte size for compact trie
 	const uint64_t nodeBytes = static_cast<uint64_t>(_compactTrie.size()) * sizeof(CompactTrieNode);
 	const uint64_t vectorObjectBytes = sizeof(_compactTrie);
@@ -405,7 +394,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	};
 
 	// prepare matched flags sized to dictionary entries (if available)
-	if ((_dictionary || _compactTrie.size() > 0 || _trieRoot) && _dictionarySize > 0) {
+	if ((_dictWords || !_compactTrie.empty() || _trieRoot) && _dictionarySize > 0) {
 		_matchedFlags.reset(new char[_dictionarySize]);
 		for (uint32_t i = 0; i < _dictionarySize; ++i) _matchedFlags[i] = 0;
 		_matchedWords.reset(new std::string[_dictionarySize]);
@@ -518,13 +507,10 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 		_dictionaryEntriesVisited = _dictionarySize;
 	}
 
-	// existing dictionary/trie handling continues unchanged (kept for backward compatibility)
 	// If simple dictionary present: iterate dictionary entries and search for each.
-	if (_dictionary && _dictionarySize > 0 && _grid) {
+	if (_dictWords && _dictionarySize > 0 && _grid) {
 		for (uint32_t w = 0; w < _dictionarySize; ++w) {
-			const char* const wd = _dictionary[w].get();
-			if (!wd || wd[0] == '\0') continue;
-			const std::string word(wd);
+			const std::string& word = _dictWords[w];
 			const size_t len = word.size();
 			if (len == 0) continue;
 
@@ -562,11 +548,9 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 	}
 
 	// If simple dictionary + node grid
-	if (_dictionary && _dictionarySize > 0 && _nodeGrid) {
+	if (_dictWords && _dictionarySize > 0 && _nodeGrid) {
 		for (uint32_t w = 0; w < _dictionarySize; ++w) {
-			const char* const wd = _dictionary[w].get();
-			if (!wd || wd[0] == '\0') continue;
-			const std::string word(wd);
+			const std::string& word = _dictWords[w];
 			const size_t len = word.size();
 			if (len == 0) continue;
 

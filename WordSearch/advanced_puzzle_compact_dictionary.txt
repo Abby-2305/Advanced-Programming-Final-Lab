@@ -11,15 +11,15 @@ Words matched in grid:
 Words unmatched in grid:
 EMPLOYEE
 
-Number of grid cells visited: 857
+Number of grid cells visited: 3262
 
 Number of dictionary entries visited: 7
 
-Time to populate grid: 0.000238
+Time to populate grid: 0.000181
 
-Time to populate dictionary: 0.000178
+Time to populate dictionary: 0.000182
 
-Time to solve puzzle: 0.000024
+Time to solve puzzle: 0.000038
 
 Size of the grid data structure: 5840
 

@@ -10,6 +10,48 @@
 
 #include "WordSearch.h"
 
+namespace {
+	// Helper to extract valid letters from dictionary line
+	template <typename TrieInsertFunc>
+	void parseDictLine(const std::string& line, std::string& cleanWord, uint32_t& letters, TrieInsertFunc trieInsertFunc) {
+		cleanWord.reserve(line.size());
+		for (size_t i = 0; i < line.size(); ++i) {
+			unsigned const char ch = static_cast<unsigned char>(line[i]);
+			if (!std::isalpha(ch)) continue; 
+			const unsigned char lower = static_cast<unsigned char>(std::tolower(ch));
+			const int idx = lower - 'a';
+			if (idx < 0 || idx >= 26) continue;
+
+			cleanWord.push_back(static_cast<char>(lower));
+			++letters;
+			trieInsertFunc(idx);
+		}
+	}
+
+	// Helper to record canonical word and grow array if necessary
+	void recordCanonicalWord(std::string&& cleanWord, uint32_t& countWords, uint32_t& cap, std::unique_ptr<std::string[]>& dictWords) {
+		if (countWords == cap) {
+			const uint32_t newCap = cap * 2;
+			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
+			for (uint32_t k = 0; k < countWords; ++k) tmpWords[k] = std::move(dictWords[k]);
+			dictWords = std::move(tmpWords);
+			cap = newCap;
+		}
+		dictWords[countWords++] = std::move(cleanWord);
+	}
+
+	// Helper to finish and trim dictionary storage
+	void finishDictStorage(std::ifstream& in, uint32_t wordCount, uint32_t countWords, uint32_t cap, std::unique_ptr<std::string[]>& dictWords, uint32_t& dictionarySize) {
+		in.close();
+		dictionarySize = wordCount;
+		if (countWords != 0 && countWords != cap) {
+			auto trimmed = std::unique_ptr<std::string[]>(new std::string[countWords]);
+			for (uint32_t k = 0; k < countWords; ++k) trimmed[k] = std::move(dictWords[k]);
+			dictWords = std::move(trimmed);
+		}
+	}
+}
+
 WordSearch::WordSearch(const std::string& puzzleFile, const std::string& dictionaryFile) :
 	_puzzleFile(puzzleFile), _dictionaryFile(dictionaryFile)
 {
@@ -209,23 +251,14 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 		TrieNode* cur = _trieRoot.get();
 		uint32_t letters = 0;
 		std::string cleanWord;
-		cleanWord.reserve(line.size());
 
-		for (size_t i = 0; i < line.size(); ++i) {
-			unsigned const char ch = static_cast<unsigned char>(line[i]);
-			if (!std::isalpha(ch)) continue; 
-			const unsigned char lower = static_cast<unsigned char>(std::tolower(ch));
-			const int idx = lower - 'a';
-			if (idx < 0 || idx >= 26) continue;
-
-			cleanWord.push_back(static_cast<char>(lower));
-			++letters;
+		parseDictLine(line, cleanWord, letters, [&](int idx) {
 			if (!cur->children[idx]) {
 				cur->children[idx].reset(new TrieNode());
 				++nodeCount;
 			}
 			cur = cur->children[idx].get();
-		}
+		});
 
 		if (letters == 0) continue; 
 
@@ -235,35 +268,18 @@ uint32_t WordSearch::createAdvancedDictionary(std::chrono::microseconds& duratio
 		}
 
 		// record canonical word (grow array if necessary)
-		if (countWords == cap) {
-			const uint32_t newCap = cap * 2;
-			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
-			for (uint32_t k = 0; k < countWords; ++k) tmpWords[k] = std::move(_dictWords[k]);
-			_dictWords = std::move(tmpWords);
-			cap = newCap;
-		}
-		_dictWords[countWords++] = std::move(cleanWord);
+		recordCanonicalWord(std::move(cleanWord), countWords, cap, _dictWords);
 
 		// update max word length (letters only)
 		if (letters > _maxWordLength) _maxWordLength = letters;
 	}
 
-	in.close();
-
-	_dictionarySize = wordCount;
-
-	// shrink _dictWords if necessary to dictionarySize
-	if (countWords != 0 && countWords != cap) {
-		auto trimmed = std::unique_ptr<std::string[]>(new std::string[countWords]);
-		for (uint32_t k = 0; k < countWords; ++k) trimmed[k] = std::move(_dictWords[k]);
-		_dictWords = std::move(trimmed);
-	}
+	finishDictStorage(in, wordCount, countWords, cap, _dictWords, _dictionarySize);
 
 	// calculate byte size for trie
 	const uint64_t nodeBytes = nodeCount * sizeof(TrieNode);
 	const uint64_t uniquePtrBytes = sizeof(_trieRoot);
 	const uint64_t totalUsedBytes = nodeBytes + uniquePtrBytes;
-
 	byteSize = static_cast<uint32_t>(totalUsedBytes);
 
 	duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - start);
@@ -289,7 +305,6 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 	uint32_t countWords = 0;
 
 	uint32_t wordCount = 0;
-	uint64_t nodeCount = 1; // root exists
 
 	std::string line;
 	while (std::getline(in, line)) {
@@ -299,28 +314,17 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 		int32_t curIndex = 0;
 		uint32_t letters = 0;
 		std::string cleanWord;
-		cleanWord.reserve(line.size());
 
-		for (size_t i = 0; i < line.size(); ++i) {
-			unsigned const char ch = static_cast<unsigned char>(line[i]);
-			if (!std::isalpha(ch)) continue;
-			const unsigned char lower = static_cast<unsigned char>(std::tolower(ch));
-			const int idx = lower - 'a';
-			if (idx < 0 || idx >= 26) continue;
-
-			cleanWord.push_back(static_cast<char>(lower));
-			++letters;
-
+		parseDictLine(line, cleanWord, letters, [&](int idx) {
 			int32_t next = _compactTrie[curIndex].children[idx];
 			if (next == -1) {
 				// create new node
 				next = static_cast<int32_t>(_compactTrie.size());
 				_compactTrie.emplace_back();
 				_compactTrie[curIndex].children[idx] = next;
-				++nodeCount;
 			}
 			curIndex = next;
-		}
+		});
 
 		if (letters == 0) continue;
 
@@ -332,29 +336,13 @@ uint32_t WordSearch::createCompactDictionary(std::chrono::microseconds& duration
 		}
 
 		// record canonical word (grow array if necessary)
-		if (countWords == cap) {
-			const uint32_t newCap = cap * 2;
-			auto tmpWords = std::unique_ptr<std::string[]>(new std::string[newCap]);
-			for (uint32_t k = 0; k < countWords; ++k) tmpWords[k] = std::move(_dictWords[k]);
-			_dictWords = std::move(tmpWords);
-			cap = newCap;
-		}
-		_dictWords[countWords++] = std::move(cleanWord);
+		recordCanonicalWord(std::move(cleanWord), countWords, cap, _dictWords);
 
 		// update max word length (letters only)
 		if (letters > _maxWordLength) _maxWordLength = letters;
 	}
 
-	in.close();
-
-	_dictionarySize = wordCount;
-
-	// shrink _dictWords if necessary to dictionarySize
-	if (countWords != 0 && countWords != cap) {
-		auto trimmed = std::unique_ptr<std::string[]>(new std::string[countWords]);
-		for (uint32_t k = 0; k < countWords; ++k) trimmed[k] = std::move(_dictWords[k]);
-		_dictWords = std::move(trimmed);
-	}
+	finishDictStorage(in, wordCount, countWords, cap, _dictWords, _dictionarySize);
 
 	// calculate byte size for compact trie
 	const uint64_t nodeBytes = static_cast<uint64_t>(_compactTrie.size()) * sizeof(CompactTrieNode);
@@ -422,6 +410,23 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 		}
 	};
 
+	// Helper: record a matched dictionary word
+	auto recordMatch = [&](int32_t widx, uint32_t c, uint32_t r, const std::string& accum) {
+		if (widx >= 0 && static_cast<uint32_t>(widx) < _dictionarySize && !_matchedFlags[widx]) {
+			_matchedFlags[widx] = 1;
+			_matchedWords[_matchCount] = _dictWords ? _dictWords[widx] : accum;
+			_matchX[_matchCount] = c;
+			_matchY[_matchCount] = r;
+			++_matchCount;
+		} else if (widx < 0) {
+			// fallback: append found word (no canonical index)
+			_matchedWords[_matchCount] = accum;
+			_matchX[_matchCount] = c;
+			_matchY[_matchCount] = r;
+			++_matchCount;
+		}
+	};
+
 	// If compact trie present + simple grid (fastest path)
 	if (!_compactTrie.empty() && _compactTrie.size() > 0 && _grid) {
 		for (uint32_t r = 0; r < _puzzleSize; ++r) {
@@ -443,19 +448,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 						accum.push_back(ch);
 						if (_compactTrie[cur].isWord) {
 							const int32_t widx = _compactTrie[cur].wordIndex;
-							if (widx >= 0 && static_cast<uint32_t>(widx) < _dictionarySize && !_matchedFlags[widx]) {
-								_matchedFlags[widx] = 1;
-								_matchedWords[_matchCount] = _dictWords ? _dictWords[widx] : accum;
-								_matchX[_matchCount] = c;
-								_matchY[_matchCount] = r;
-								++_matchCount;
-							} else if (widx < 0) {
-								// fallback: append found word (no canonical index)
-								_matchedWords[_matchCount] = accum;
-								_matchX[_matchCount] = c;
-								_matchY[_matchCount] = r;
-								++_matchCount;
-							}
+							recordMatch(widx, c, r, accum);
 						}
 						rr += dirs[d][0];
 						cc += dirs[d][1];
@@ -486,18 +479,7 @@ void WordSearch::solvePuzzle(std::chrono::microseconds& duration)
 						accum.push_back(ch);
 						if (_compactTrie[curTrie].isWord) {
 							const int32_t widx = _compactTrie[curTrie].wordIndex;
-							if (widx >= 0 && static_cast<uint32_t>(widx) < _dictionarySize && !_matchedFlags[widx]) {
-								_matchedFlags[widx] = 1;
-								_matchedWords[_matchCount] = _dictWords ? _dictWords[widx] : accum;
-								_matchX[_matchCount] = c;
-								_matchY[_matchCount] = r;
-								++_matchCount;
-							} else if (widx < 0) {
-								_matchedWords[_matchCount] = accum;
-								_matchX[_matchCount] = c;
-								_matchY[_matchCount] = r;
-								++_matchCount;
-							}
+							recordMatch(widx, c, r, accum);
 						}
 						curNode = advanceNode(curNode, d);
 					}

@@ -1,6 +1,6 @@
-<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-05-04" climode="true" endTime="2026-05-04T16:01:40+01:00" execEnv="win32_x86_64" hasViols="true" id="1775947153242" lang="en_GB" machine="RB-321-14" prjModule="WordSearch" project="" tag="500083 rule set 2025" time="2026-05-04T16:01:33+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="897888">
-   <TestParameters cmdLn="cpptestcli -settings C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260504_160127\engine.properties -config user://500083 rule set 2025 -input C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260504_160127\bdf.lst"/>
-   <TestConfig machine="RB-321-14" name="500083 rule set 2025" pseudoUrl="user://500083 rule set 2025" user="897888"/>
+<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-05-05" climode="true" endTime="2026-05-05T06:31:21+01:00" execEnv="win32_x86_64" hasViols="true" id="1777200230234" lang="en_GB" machine="FENNER-177-10" prjModule="WordSearch" project="" tag="500083 rule set 2025" time="2026-05-05T06:31:17+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="897888">
+   <TestParameters cmdLn="cpptestcli -settings C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260505_063112\engine.properties -config user://500083 rule set 2025 -input C:\Users\897888\Source\Repos\lab-i-final-lab-Abby2305\.cpptest\.dtpengine\session_20260505_063112\bdf.lst"/>
+   <TestConfig machine="FENNER-177-10" name="500083 rule set 2025" pseudoUrl="user://500083 rule set 2025" user="897888"/>
    <Authors>
       <Author id="dev1" name="897888"/>
    </Authors>
@@ -31,21 +31,23 @@
    <Scope>
       <Repositories/>
       <Locations>
-         <Loc auth="897888" hash="1952376578" locRef="1" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/WordSearch.cpp" totLns="579" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.cpp"/>
+         <Loc auth="897888" hash="1471081159" locRef="1" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/Main.cpp" totLns="75" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/Main.cpp"/>
+         <Loc auth="897888" hash="-598974726" locRef="2" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Source Files/WordSearch.cpp" totLns="735" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.cpp"/>
+         <Loc auth="897888" hash="-1370805005" locRef="3" projId="WordSearch" projPath="/WordSearch" project="WordSearch" resProjPath="Header Files/WordSearch.h" totLns="113" uri="file:/C:/Users/897888/source/repos/lab-i-final-lab-Abby2305/WordSearch/WordSearch.h"/>
       </Locations>
    </Scope>
    
   <SetupProblems/>
 
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:07">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:03">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="1" checkedLns="579" id="WordSearch" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="1" totFiles="1" totLns="579"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="3" checkedLns="923" id="WordSearch" name="WordSearch" qfixErrs="0" suppErrs="0" totErrs="1" totFiles="3" totLns="923"/>
       </Projects>
       
       
       <Rules>
          <CategoriesList>
-            <Category authTot="1;" authUrg="1;" desc="Code Duplication Detection" name="CDD" rules="4" total="1"/>
+            <Category authTot="0;" authUrg="0;" desc="Code Duplication Detection" name="CDD" rules="4" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Coding Conventions" name="CODSTA" rules="570" total="0">
                <Category authTot="0;" authUrg="0;" desc="Coding Conventions for C++" name="CODSTA-CPP" rules="136" total="0"/>
                <Category authTot="0;" authUrg="0;" desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" rules="82" total="0"/>
@@ -58,7 +60,7 @@
             <Category authTot="0;" authUrg="0;" desc="Memory and Resource Management" name="MRM" rules="67" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Naming Conventions" name="NAMING" rules="107" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Object Oriented" name="OOP" rules="63" total="0"/>
-            <Category authTot="0;" authUrg="0;" desc="Optimization" name="OPT" rules="54" total="0"/>
+            <Category authTot="1;" authUrg="1;" desc="Optimization" name="OPT" rules="54" total="1"/>
             <Category authTot="0;" authUrg="0;" desc="Possible Bugs" name="PB" rules="90" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Physical File Organization" name="PFO" rules="12" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Portability" name="PORT" rules="40" total="0"/>
@@ -70,7 +72,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid function duplication" id="CDD-DUPM" sev="2" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid code duplication" id="CDD-DUPC" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid duplication of #include directives" id="CDD-DUPI" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="1;" authUrg="1;" cat="CDD" desc="Avoid string literal duplication" id="CDD-DUPS" sev="3" total="1"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" authTot="0;" authUrg="0;" cat="CDD" desc="Avoid string literal duplication" id="CDD-DUPS" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA" desc="Local variables should not use the same names as member variables" id="CODSTA-44" sev="1" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA" desc="Parameters should not use the same names as member variables" id="CODSTA-45" sev="1" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA" desc="Do not declare the size of an array when the array is passed into a function as a parameter" id="CODSTA-15" sev="2" total="0"/>
@@ -210,7 +212,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OOP" desc="Prefer composition when don't need inheritance" id="OOP-37" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Eliminate unused parameters" id="OPT-03" sev="2" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Variables will not be introduced until they can be initialized with meaningful values" id="OPT-26" sev="2" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3" total="1"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is +, -, *, /, %" id="OPT-07" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is &amp;, |, ^, &lt;&lt;, >>" id="OPT-08" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Pass objects by reference instead of by value" id="OPT-14" sev="3" total="0"/>
@@ -253,25 +255,18 @@
 
       
   <StdViols>
-    <DupViol msg="Duplicated string: '&quot;\n\n&quot;'" ln="539" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="539" sev="3" auth="897888" locRef="1" rule="CDD-DUPS" lnHash="1081068884" rule.header="Avoid string literal duplication" tool="c++test" lineHash="1081068884" unbViolId="7619d10e-65f1-3156-8b1f-70bff3a0d018" locStartPos="54" analyzer="com.parasoft.xtest.cpp.analyzer.static.dupcode" lang="cpp" violId="c1f7d3d1-0a48-3b6c-a262-11745c0ed6f1" locType="sr" locEndPos="60" urgent="true" hash="1952376578" locEndLn="539" goals="1,">
-      <ElDescList>
-        <ElDesc lineHash="1081068884" ln="539" srcRngStartPos="54" srcRngEndPos="60" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="539" srcRngEndLn="539" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 539] Duplicated string in file 'WordSearch.cpp'" rngLn="539"/>
-        <ElDesc lineHash="779533869" ln="560" srcRngStartPos="65" srcRngEndPos="71" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="560" srcRngEndLn="560" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 560] Duplicated string in file 'WordSearch.cpp'" rngLn="560"/>
-        <ElDesc lineHash="-1598047123" ln="563" srcRngStartPos="81" srcRngEndPos="87" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="563" srcRngEndLn="563" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 563] Duplicated string in file 'WordSearch.cpp'" rngLn="563"/>
-        <ElDesc lineHash="413588156" ln="570" srcRngStartPos="113" srcRngEndPos="119" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="570" srcRngEndLn="570" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 570] Duplicated string in file 'WordSearch.cpp'" rngLn="570"/>
-        <ElDesc lineHash="2102321956" ln="571" srcRngStartPos="123" srcRngEndPos="129" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="571" srcRngEndLn="571" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 571] Duplicated string in file 'WordSearch.cpp'" rngLn="571"/>
-        <ElDesc lineHash="1257871464" ln="572" srcRngStartPos="105" srcRngEndPos="111" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="572" srcRngEndLn="572" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 572] Duplicated string in file 'WordSearch.cpp'" rngLn="572"/>
-        <ElDesc lineHash="-1035122505" ln="575" srcRngStartPos="66" srcRngEndPos="72" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="575" srcRngEndLn="575" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 575] Duplicated string in file 'WordSearch.cpp'" rngLn="575"/>
-        <ElDesc lineHash="-534159697" ln="576" srcRngStartPos="76" srcRngEndPos="82" locRef="1" locType="sr" srcRnghash="1952376578" srcRngStartln="576" srcRngEndLn="576" srcRngFile="/WordSearch/Source Files/WordSearch.cpp" desc="[Line 576] Duplicated string in file 'WordSearch.cpp'" rngLn="576"/>
-      </ElDescList>
-    </DupViol>
+    <StdViol msg="Variable &quot;nodeCount&quot; should be declared as locally as possible" ln="308" locFile="/WordSearch/Source Files/WordSearch.cpp" locStartln="308" sev="3" auth="897888" locRef="2" rule="OPT-01" lnHash="-1769308112" rule.header="Declare variables as locally as possible" tool="c++test" lineHash="-1769308112" unbViolId="6182a7dd-09b7-34a1-a30a-0f349ebbed37" locStartPos="10" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="d8bedf3c-e230-3ed1-a9ee-417c7ef3d08d" locEndPos="11" locType="sr" urgent="true" hash="-598974726" locEndLn="308" goals="1,"/>
   </StdViols>
 
       <TestedFilesDetails>
          <Total name="Total (Suppressed)" supp="0" total="1">
             <Project id="WordSearch" name="WordSearch" supp="0" total="1">
                <Res name="Source Files" supp="0" total="1">
-                  <Res loc="/WordSearch/Source Files/WordSearch.cpp" locRef="1" locType="sr" name="WordSearch.cpp" supp="0" total="1"/>
+                  <Res loc="/WordSearch/Source Files/Main.cpp" locRef="1" locType="sr" name="Main.cpp" supp="0" total="0"/>
+                  <Res loc="/WordSearch/Source Files/WordSearch.cpp" locRef="2" locType="sr" name="WordSearch.cpp" supp="0" total="1"/>
+               </Res>
+               <Res name="Header Files" supp="0" total="0">
+                  <Res loc="/WordSearch/Header Files/WordSearch.h" locRef="3" locType="sr" name="WordSearch.h" supp="0" total="0"/>
                </Res>
             </Project>
          </Total>

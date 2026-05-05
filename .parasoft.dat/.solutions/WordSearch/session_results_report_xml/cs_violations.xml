@@ -1,29 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <mergePnt id="csViolations">
   <StdViols>
-    <DupViol msg="Duplicated code: 'unsigned const char ch = static_cast&lt;unsigned char>(line[i])...'" ln="215" NvType="1" sev="3" auth="897888" rule="CDD-DUPC" tool="c++test" cat="CDD" lang="cpp" locType="sr" config="1" hash="-1483123504" NvActs="3" locStartln="215" locStartPos="3" locEndLn="222" locEndPos="13" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp">
-      <ElDescList>
-        <ElDesc srcRngStartln="215" srcRngStartPos="3" srcRngEndLn="222" srcRngEndPos="13" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="215" ElType="" desc="[Line 215] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-380225866"/>
-        <ElDesc srcRngStartln="305" srcRngStartPos="3" srcRngEndLn="312" srcRngEndPos="13" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="305" ElType="" desc="[Line 305] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="2019464124"/>
-      </ElDescList>
-    </DupViol>
-    <DupViol msg="Duplicated code: 'if (countWords == cap) {&#x9;&#x9;&#x9;const uint32_t newCap = cap * 2;&#x9;...'" ln="238" NvType="1" sev="3" auth="897888" rule="CDD-DUPC" tool="c++test" cat="CDD" lang="cpp" locType="sr" config="1" hash="-1483123504" NvActs="3" locStartln="238" locStartPos="2" locEndLn="248" locEndPos="57" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp">
-      <ElDescList>
-        <ElDesc srcRngStartln="238" srcRngStartPos="2" srcRngEndLn="248" srcRngEndPos="57" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="238" ElType="" desc="[Line 238] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-1089531206"/>
-        <ElDesc srcRngStartln="335" srcRngStartPos="2" srcRngEndLn="345" srcRngEndPos="57" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="335" ElType="" desc="[Line 335] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-1089531206"/>
-      </ElDescList>
-    </DupViol>
-    <DupViol msg="Duplicated code: 'in.close();&#x9;_dictionarySize = wordCount;&#x9;// shrink _dictWord...'" ln="251" NvType="1" sev="3" auth="897888" rule="CDD-DUPC" tool="c++test" cat="CDD" lang="cpp" locType="sr" config="1" hash="-1483123504" NvActs="3" locStartln="251" locStartPos="1" locEndLn="260" locEndPos="2" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp">
-      <ElDescList>
-        <ElDesc srcRngStartln="251" srcRngStartPos="1" srcRngEndLn="260" srcRngEndPos="2" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="251" ElType="" desc="[Line 251] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-650665318"/>
-        <ElDesc srcRngStartln="348" srcRngStartPos="1" srcRngEndLn="357" srcRngEndPos="2" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="348" ElType="" desc="[Line 348] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-650665318"/>
-      </ElDescList>
-    </DupViol>
-    <DupViol msg="Duplicated code: 'if (widx >= 0 &amp;&amp; static_cast&lt;uint32_t>(widx) &lt; _dictionarySi...'" ln="446" NvType="1" sev="3" auth="897888" rule="CDD-DUPC" tool="c++test" cat="CDD" lang="cpp" locType="sr" config="1" hash="-1483123504" NvActs="3" locStartln="446" locStartPos="7" locEndLn="458" locEndPos="8" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp">
-      <ElDescList>
-        <ElDesc srcRngStartln="446" srcRngStartPos="7" srcRngEndLn="458" srcRngEndPos="8" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="446" ElType="" desc="[Line 446] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="1417563240"/>
-        <ElDesc srcRngStartln="489" srcRngStartPos="7" srcRngEndLn="500" srcRngEndPos="8" srcRngFile="WordSearch/WordSearch/Source Files/WordSearch.cpp" srcRnghash="-1483123504" ln="489" ElType="" desc="[Line 489] Duplicated code in file 'WordSearch.cpp'" sourceRngHash="-439520354"/>
-      </ElDescList>
-    </DupViol>
+    <StdViol msg="Variable &quot;nodeCount&quot; should be declared as locally as possible" ln="308" sev="3" auth="897888" rule="OPT-01" tool="c++test" cat="OPT" lang="cpp" locType="sr" config="1" hash="-598974726" locStartln="308" locStartPos="10" locEndLn="308" locEndPos="11" locFile="WordSearch/WordSearch/Source Files/WordSearch.cpp"/>
   </StdViols>
 </mergePnt>

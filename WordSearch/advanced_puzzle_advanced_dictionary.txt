@@ -17,9 +17,9 @@ Number of dictionary entries visited: 7
 
 Time to populate grid: 0.000124
 
-Time to populate dictionary: 0.000123
+Time to populate dictionary: 0.000093
 
-Time to solve puzzle: 0.000031
+Time to solve puzzle: 0.000021
 
 Size of the grid data structure: 5840
 
